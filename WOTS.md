@@ -2,7 +2,7 @@
 
 The account study asks whether a complete operation fits a proving domain. Here the question is how much proving time changes if the backend removes redundant SHA-256 work on an unchanged circuit description.
 
-I used [Passport's WOTS+ SHA2 n=24, w=8](https://github.com/midnightntwrk/passport/tree/4ff58c89b4fd4ce857988f12cf83423e02f5b30a/experiments/pq-signatures) with its existing prefix-slice optimization (arm B). [The frozen ZKIR](bytepass/full/ir/w8-B.zkir) covers the request, private signature, seed, root, checksum, all 67 chains and spent transition. This is a one-time signature experiment. The account extension uses ML-DSA-65.
+The benchmark uses [Passport's WOTS+ SHA2 n=24, w=8](https://github.com/midnightntwrk/passport/tree/4ff58c89b4fd4ce857988f12cf83423e02f5b30a/experiments/pq-signatures) with its existing prefix-slice optimization (arm B). [The frozen ZKIR](bytepass/full/ir/w8-B.zkir) covers the request, private signature, seed, root, checksum, all 67 chains and spent transition. This is a one-time signature experiment. The account extension uses ML-DSA-65.
 
 ## What changes in synthesis
 

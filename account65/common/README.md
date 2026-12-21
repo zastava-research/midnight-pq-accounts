@@ -19,7 +19,7 @@ The process spent 102.20 s generating test parameters and 59.63 s building the [
 
 ## What was shared
 
-The [driver](prepare.py) creates one test SRS with `unsafe_setup` and calls `setup_vk` once. It passes the same parameters and VK to the two calls, using a fresh draw from `OsRng` for each proof. The low-memory prover consumes the PK. We rebuild it from the same VK for each call and count 2,944,217,569 serialized bytes each time. The 96-byte [verifier parameters](receipts/params) suffice to replay verification. They cannot recreate the proving setup.
+The [driver](prepare.py) creates one test SRS with `unsafe_setup` and calls `setup_vk` once. It passes the same parameters and VK to the two calls, using a fresh draw from `OsRng` for each proof. The low-memory prover consumes the PK. Each call rebuilds it from the same VK. The serialized size is 2,944,217,569 bytes per call. The 96-byte [verifier parameters](receipts/params) suffice to replay verification. They cannot recreate the proving setup.
 
 [The audit](audit.py) checks matching circuit and preimage digests, the [recorded transitions](../data/states.json) and equality to each original run’s public instance. With `--lab` it verifies both proofs, rejects three altered fields per proof and swaps the two instances in both directions. Each swap must return an opening error. Only the two original proof/instance pairs should verify.
 

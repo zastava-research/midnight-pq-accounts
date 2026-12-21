@@ -1,4 +1,4 @@
-"""Write the SVG used by the article, using the three layouts closest to the limit."""
+"""Write the SVG used by the integration notes, using the three layouts closest to the limit."""
 import csv
 from pathlib import Path
 

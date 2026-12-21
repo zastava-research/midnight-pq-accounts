@@ -1,32 +1,64 @@
 # Post-quantum account authorization on Midnight
 
-**Can one proof show that a registered device approved this exact account update?**
+Project by [Yugo Fujii (@yugocabrio)](https://github.com/yugocabrio)
 
-This prototype adds ML-DSA-65 authorization to [Passport `4ff58c89`, account Schema 8](https://github.com/midnightntwrk/passport/blob/4ff58c89b4fd4ce857988f12cf83423e02f5b30a/contract/contracts/account.compact#L383). Two successive encryption-key changes on the same account each fit in one k=21 proof. **Both verified under [the same test verification key](account65/common/README.md).** Each proof was **5,392 B** and took about **six minutes** to generate (368.81 s and 361.34 s). The prover rebuilt its one-shot proving key for each call.
+[Passport benchmarked post-quantum signatures](https://github.com/midnightntwrk/passport/pull/351). This project extends its [Schema 8 account (`4ff58c89`)](https://github.com/midnightntwrk/passport/blob/4ff58c89b4fd4ce857988f12cf83423e02f5b30a/contract/contracts/account.compact#L383) to prove that a registered device approved a specific update. WOTS+ w=8 isolates compiler and prover costs.
 
-These are detached proofs of software-signed operations. **Acceptance of a proof-bearing transaction on the ledger remains untested.** The measurements apply to Schema 8. I have not tested this extension on Passport’s current `main`.
+## Key results
 
-[Technical article](account65/ARTICLE.md) · [Compact operations](account65/account/arm.compact) · [ZKIR linker](account65/compose.py) · [Check a change](account65/BENCHMARK.md) · [Common-key timings](account65/common/results.json) · [Other measurements](account65/logs/proofs.csv)
+| Layer | Result |
+|---|---|
+| **Application** · [ML-DSA-65](#ml-dsa-65-account-authorization) | Encryption-key rotations and an inbox append fit **k=21**, down from **k=22**. Both operations have verified proofs. |
+| **Compiler** · [Compact PR #1066](https://github.com/LFDT-Minokawa/compact/pull/1066) | Automatic byte slicing used **71.9% fewer assigned rows** than stock Compact for WOTS+. |
+| **Proving backend** · [Rust patch](bytepass/backend/shared-sha256.patch) | Reusing SHA-256 states cut median proving time by **51.87%** on Passport’s optimized WOTS+ circuit. |
 
-## From a signature to an account update
+## ML-DSA-65 account authorization
 
-Passport [measured standalone ML-DSA-65 verification](https://github.com/midnightntwrk/passport/pull/237). Its [tuned verifier with a certified key](https://github.com/midnightntwrk/passport/tree/4ff58c89b4fd4ce857988f12cf83423e02f5b30a/experiments/ml-dsa/minocrab) already used 97.9% of a k=21 domain. [Issue #243](https://github.com/midnightntwrk/passport/issues/243) asks what it takes to prove an actual account operation.
+Passport’s [standalone verifier](https://github.com/midnightntwrk/passport/pull/237) with a [certified key](https://github.com/midnightntwrk/passport/tree/4ff58c89b4fd4ce857988f12cf83423e02f5b30a/experiments/ml-dsa/minocrab) used 97.9% of a k=21 domain. [Issue #243](https://github.com/midnightntwrk/passport/issues/243) asks what it takes to prove an actual account operation.
 
-The prototype connects that verifier to two Compact operations. For rotation, the circuit derives the signed request from the account context, registered credential, new encryption key and device nonce. It verifies the signature, advances the nonce and updates the encryption key. The signing key stays fixed. A separate proof covers appending a 192-byte inbox entry to the same account.
+The [ZKIR linker](account65/compose.py) connects that verifier to [two Compact operations](account65/account/arm.compact). For rotation, the circuit derives the signed request from the account context, registered credential, new encryption key and device nonce. It verifies the signature, advances the nonce and updates the encryption key. The signing key stays fixed.
 
-## What made it fit?
+**Two successive rotations verified under [one test verification key](account65/common/README.md).** Swapping their public inputs caused both checks to fail. Each proof was **5,392 B** and took about **six minutes** to generate ([368.81 s and 361.34 s](account65/common/results.json)). The prover rebuilt its one-shot proving key for each call. These are detached proofs of software-signed operations. **Ledger acceptance remains untested.**
 
-| Circuit | Assigned rows | k | Evidence |
+### What made the operations fit?
+
+At k=21, seven of 2,097,152 positions are reserved. Rotation exceeded capacity by 6,153 rows. [Exact-width decoding](ml-dsa/decode.py) of the message, signature and key hash saved **9,038 rows (0.43% of the full operation)**. That alone halved the required proving domain and left 2,885 rows free. Proving time at k=22 was not measured.
+
+![At k=21, rotation went from 6,153 rows over capacity to 2,885 rows free. Inbox append still needed 1,300 more rows.](account65/headroom.svg)
+
+Appending a 192-byte inbox entry still exceeded capacity by 1,300 rows. Tracking Boolean complements in the [Rust backend](account65/optimization/synthesis.patch) saved another 109,175 rows. The append proof used k=21.
+
+| Circuit | Assigned rows | k | Check |
 |---|---:|---:|---|
-| Passport certified verifier | 2,053,594 | 21 | [Standalone proof, published Apple fixture](account65/receipts/apple/) |
-| Encryption-key change with that verifier | 2,103,298 | 22 | [Layout](account65/logs/matrix.csv) |
-| With [exact-width byte decoding](ml-dsa/decode.py) | **2,094,260** | **21** | [371.32 s](account65/receipts/primary/) and [361.65 s](account65/receipts/second/) |
-| Inbox append with the decoder | 2,098,445 | 22 | Layout |
-| Append with [Boolean complements in the Rust backend](account65/optimization/README.md) | **1,989,270** | **21** | [358.88 s](account65/receipts/inbox/) |
+| Passport certified verifier | 2,053,594 | 21 | [Apple fixture proof](account65/receipts/apple/) |
+| Rotation, original decoder | 2,103,298 | 22 | [Layout](account65/logs/matrix.csv) |
+| Rotation, [byte decoder](ml-dsa/decode.py) | **2,094,260** | **21** | [371.32 s](account65/receipts/primary/) and [361.65 s](account65/receipts/second/) |
+| Inbox, byte decoder | 2,098,445 | 22 | [Layout](account65/logs/matrix.csv) |
+| Inbox, byte decoder + [Rust polarity tracking](account65/optimization/README.md) | **1,989,270** | **21** | [358.88 s](account65/receipts/inbox/) |
 
-The first rotation exceeded the usable space by 6,153 rows. Removing 9,038 rows of byte reconstruction left 2,885 free. The inbox needed another change. Representing Boolean complements statically saved 109,175 rows. The table reports the first Linux runs, each with its own test setup. The common-key pair above repeats those rotation requests. No k=22 time was measured. [Results and memory](account65/RESULTS.md)
+Each proof in the [original Linux runs](account65/logs/proofs.csv) above used its own test setup. The common-key experiment repeated those two rotations. [Technical notes](account65/ARTICLE.md) · [Results and memory](account65/RESULTS.md)
 
-## Try it
+## Compact compiler optimization
+
+To take a 24-byte prefix of a SHA-256 digest, Compact extracted individual bytes and packed them back together. The change submitted in [PR #1066](https://github.com/LFDT-Minokawa/compact/pull/1066) updates how [`reduce-to-zkir`](https://github.com/LFDT-Minokawa/compact/pull/1066/files) handles these slices. The pass tracks the source and offset of unguarded byte references. For contiguous runs of 2–31 bytes, it can emit the existing ZKIR instructions `slice` and `bytes_into_natives`.
+
+| WOTS+ SHA2 w=8 on Ledger 9 | Assigned rows | k |
+|---|---:|---:|
+| Stock Compact (`8b48c5ed`) | 6,590,800 | 23 |
+| Compiler patch alone | 1,850,617 | 21 |
+| Either compiler with Passport’s [`slicing.py`](https://github.com/midnightntwrk/passport/blob/4ff58c89b4fd4ce857988f12cf83423e02f5b30a/experiments/pq-signatures/slicing.py) | 1,840,501 | 21 |
+
+The patch handled all 469 SHA-256 prefix slices automatically. Passport’s script also slices the final SHA-512 digest, saving the remaining 10,116 rows. With the script enabled, the patch saved no additional rows. These are layout measurements. The ML-DSA results above use the original compiler with SHA-256 sharing disabled.
+
+## SHA-256 state reuse in the proving backend
+
+Both configurations use [the same WOTS+ ZKIR](bytepass/full/ir/w8-B.zkir) with Passport’s slicing pass already applied. The [Rust backend](bytepass/backend/shared-sha256.patch) detects a common first block from the input operands. Before reusing its compression state, the circuit constrains each of the 64 bytes to equal its counterpart in the original block. Skipping 468 repeated compressions reduced assigned rows from **1,840,501 to 968,149** (k=21 → 20).
+
+Across [four paired Linux runs](bytepass/full/pairs.csv), median proving time fell from **467.49 s to 224.99 s**. The **51.87%** reduction compares the two medians with the same prover and memory settings, varying only state reuse. [Measurements](bytepass/full/statistics.csv) · [Design and reproduction](WOTS.md)
+
+For [SLH-DSA-SHA2-192s](WOTS.md#slh-dsa-sha2-192s), the same change reduced the [full seven-layer layout](tools/slh.json) from 23,449,894 to 13,438,350 rows (**42.69%**, k=25 → 24). [Key generation stopped](docs/SLH.md) before a proof could be produced.
+
+## Reproduction and verification
 
 Run from the root with Make, Bash, Python 3.12+ and Node 24.12.0. The first two commands work offline. The third builds a Rust verifier with Cargo 1.98.1. All build output goes outside the checkout.
 
@@ -48,19 +80,12 @@ make compare LOWER=1
 make prove
 ```
 
-## What this establishes
+## Limitations
 
-This independent prototype extends a pinned Passport account. I signed the new requests with software keys and verified the detached proofs on Linux and macOS with Midnight’s unmodified verification code. All keys and parameters are local test artifacts. The [ledger simulation](account65/ledger/README.md) tested transitions with proofs removed. New Secure Enclave signatures, funded ledger acceptance and recovery after device loss remain open. The signature is post-quantum. The KZG proof system is classical.
+The measurements cover Schema 8 only. Midnight’s unmodified verification code checked the detached proofs on Linux and macOS. All keys and parameters are local test artifacts. The [ledger simulation](account65/ledger/README.md) tested transitions with proofs removed. New Secure Enclave signatures, funded ledger acceptance and recovery after device loss remain untested. ML-DSA is a post-quantum signature scheme. The KZG proof system is classical.
 
 **Porting to newer schemas.** [Schema 9](https://github.com/midnightntwrk/passport/pull/359) changes the recovery key in the constructor and ledger from a point to a hash. [PR #361](https://github.com/midnightntwrk/passport/pull/361) proposes advancing `view_revision` independently of `round`. This revision enters the signed request, so a port needs new fixtures, a rebuilt circuit and fresh measurements.
 
-## SHA-256 in other signature circuits
+## Sources and acknowledgements
 
-Building on [Passport’s comparison of signature families](https://github.com/midnightntwrk/passport/pull/351), the [WOTS+ and SLH-DSA study](WOTS.md) isolates the effect of [reusing the first constrained SHA-256 block](bytepass/backend/shared-sha256.patch) across hash calls. This optimization was disabled for all account proofs.
-
-| Question | Result | What was measured |
-|---|---|---|
-| Does reusing SHA-256 work save time? | **51.87% less proving time** for WOTS+ w=8 | [Four paired Linux runs](bytepass/full/pairs.csv), median 467.49 → 224.99 s |
-| Does the same backend change help a standardized stateless signature? | **42.69% fewer rows** for SLH-DSA-SHA2-192s | [Full seven-layer layout](WOTS.md#slh-dsa-sha2-192s), 23,449,894 → 13,438,350, k=25 → 24. [Stopped at key generation](docs/SLH.md). No proof. |
-
-[Sources, credits and licenses](PROVENANCE.md)
+The base account contract, signature verifiers, benchmark fixtures and original slicing pass come from [Passport](https://github.com/midnightntwrk/passport/tree/4ff58c89b4fd4ce857988f12cf83423e02f5b30a). See [sources, credits and licenses](PROVENANCE.md) for the pinned dependencies and changes.
