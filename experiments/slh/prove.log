@@ -1,0 +1,7 @@
+phase,parameters
+setup,n=16777216,point_bytes=144,bases_bytes=4831838208
+phase,vk,parameter_ms=812103.856
+VmHWM:	 4738320 kB
+VmRSS:	 4738320 kB
+vk_layout,n=16777216,fixed=19,selectors=30,advice=8,lookup=8,perm=9,cell_bytes=72,fixed_bytes=22951231488,copy_bytes=6039797760
+stop,preallocation_limit,minimum_new_bytes=28991029248

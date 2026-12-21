@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@midnightntwrk/ledger-v9": "1.0.0-rc.5"
+  }
+}

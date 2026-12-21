@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="336" viewBox="0 0 960 336" role="img" aria-labelledby="title description">
+<title id="title">Which operations fit at k = 21?</title>
+<desc id="description">Row margins before the Rust polarity change. Left of zero exceeds the usable capacity. Right of zero fits.</desc>
+<rect width="960" height="336" fill="#fafbfc" rx="8"/>
+<g font-family="system-ui, sans-serif" fill="#15293f">
+<text x="26" y="39" font-size="24" font-weight="650">Rows left at k = 21</text>
+<text x="26" y="68" font-size="16">2,097,152 positions, seven reserved. All three layouts use the original Boolean backend.</text>
+<g font-size="14" font-weight="600">
+<text x="577" y="105" text-anchor="end" fill="#9e4118">OVER CAPACITY</text>
+<text x="632" y="105" fill="#036758">FITS</text>
+<text x="605" y="105" text-anchor="middle">0</text>
+</g>
+<text x="26" y="146" font-size="18">Rotate, original decoder</text>
+<rect x="328.12" y="123" width="276.88" height="34" fill="#9e4118"/>
+<text x="593.00" y="146" text-anchor="end" font-size="17" font-weight="600" fill="#ffffff">−6,153</text>
+<text x="26" y="200" font-size="18">Rotate, byte decoder</text>
+<rect x="605.00" y="177" width="129.83" height="34" fill="#036758"/>
+<text x="722.83" y="200" text-anchor="end" font-size="17" font-weight="600" fill="#ffffff">+2,885</text>
+<text x="26" y="254" font-size="18">Append, byte decoder</text>
+<rect x="546.50" y="231" width="58.50" height="34" fill="#9e4118"/>
+<text x="534.50" y="254" text-anchor="end" font-size="17" font-weight="600" fill="#9e4118">−1,300</text>
+<path d="M605 113V273" stroke="#233f54" stroke-width="2"/>
+<text x="26" y="310" font-size="16">The decoder alone fits the rotation. The inbox needs another change to stay in the same domain.</text>
+</g>
+</svg>

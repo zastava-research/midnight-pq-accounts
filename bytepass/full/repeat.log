@@ -1,0 +1,273 @@
+start r1-original
+../full/w8.bin: OK
+../prefix-model/w8-B.zkir: OK
+../prefix-model/w8-D.zkir: OK
+phase,parameters
+phase,vk
+phase,pk,vk_ms=48985.432
+layout,n=2097152,fixed=19,selectors=30,advice=8,lookup=8,ext=8388608
+phase,pk.permutation
+phase,pk.done,pk_ms=8786.954
+phase,serialization
+setup,21,103292.380,57772.386,96,2813,3892447239,1.368
+phase,prove
+phase,trace
+phase,permuted
+phase,products
+phase,trace.fft
+phase,pk.to_coeff
+phase,fixed_runs,6916667
+phase,numerator,0,4
+phase,numerator,1,4
+phase,numerator,2,4
+phase,numerator,3,4
+phase,numerator.done
+phase,open
+prove,w8,5.002,474357.184,6896,1664
+wall_s=635.87 user_s=1477.49 sys_s=74.31 maxrss_KiB=9405832 major_faults=31 exit=0
+verify,w8,7.9466,3
+wall_s=0.04 user_s=0.03 sys_s=0.00 maxrss_KiB=7296 major_faults=49 exit=0
+9c400b444ff4da9ababe25f557a3e4c66e53b194a198ba9ce6ae1044eece9025  w8.proof
+43ae1550fdde1cf467d13cf83ee5f34730b30998d9022785fc92ee8debda5da2  w8.pi
+4769b4f32fc9bbe14c284d154e931fb89ba308ca7a77be954e465e59c3359518  vk
+0b2bb4f0dc04558b5dbe311f11dc695dc717a6550bbe5ab37f22aa5f55ee3a1c  params
+done r1-original
+start r1-shared
+../full/w8.bin: OK
+../prefix-model/w8-B.zkir: OK
+../prefix-model/w8-D.zkir: OK
+phase,parameters
+phase,vk
+phase,pk,vk_ms=25272.026
+layout,n=1048576,fixed=19,selectors=30,advice=8,lookup=8,ext=4194304
+phase,pk.permutation
+phase,pk.done,pk_ms=4919.487
+phase,serialization
+setup,20,50645.446,30191.513,96,2813,1946290183,1.538
+phase,prove
+phase,trace
+phase,permuted
+phase,products
+phase,trace.fft
+phase,pk.to_coeff
+phase,fixed_runs,3623659
+phase,numerator,0,4
+phase,numerator,1,4
+phase,numerator,2,4
+phase,numerator,3,4
+phase,numerator.done
+phase,open
+prove,w8,5.532,228716.751,6896,1664
+wall_s=309.95 user_s=738.76 sys_s=29.20 maxrss_KiB=4734836 major_faults=0 exit=0
+verify,w8,5.6295,3
+wall_s=0.02 user_s=0.03 sys_s=0.00 maxrss_KiB=7680 major_faults=0 exit=0
+52a6244752731dae04322f6b9af94d706b5f138bf30b493debf5a19e9b285e5d  w8.proof
+43ae1550fdde1cf467d13cf83ee5f34730b30998d9022785fc92ee8debda5da2  w8.pi
+9e3c29b52b68c496bc47e7c607bbbfbd93386ee74a303adea7cc26a1f56989e0  vk
+28f6b386112bb454d22a4a8a37911d8b742e8423177383b33f258f5d24e618f1  params
+done r1-shared
+start r2-shared
+../full/w8.bin: OK
+../prefix-model/w8-B.zkir: OK
+../prefix-model/w8-D.zkir: OK
+phase,parameters
+phase,vk
+phase,pk,vk_ms=26452.902
+layout,n=1048576,fixed=19,selectors=30,advice=8,lookup=8,ext=4194304
+phase,pk.permutation
+phase,pk.done,pk_ms=5005.742
+phase,serialization
+setup,20,53838.257,31458.643,96,2813,1946290183,1.581
+phase,prove
+phase,trace
+phase,permuted
+phase,products
+phase,trace.fft
+phase,pk.to_coeff
+phase,fixed_runs,3623659
+phase,numerator,0,4
+phase,numerator,1,4
+phase,numerator,2,4
+phase,numerator,3,4
+phase,numerator.done
+phase,open
+prove,w8,5.247,225877.892,6896,1664
+wall_s=311.61 user_s=743.25 sys_s=29.94 maxrss_KiB=4734612 major_faults=0 exit=0
+verify,w8,4.9688,3
+wall_s=0.02 user_s=0.02 sys_s=0.00 maxrss_KiB=7680 major_faults=0 exit=0
+c1cce30cafc5db874b44f4d7928b11f1761542bfe0ec84c362e4439a9584e050  w8.proof
+43ae1550fdde1cf467d13cf83ee5f34730b30998d9022785fc92ee8debda5da2  w8.pi
+e4a248a659b2daf639065d7a447a4454c412411592b60a1d73ec15027e3b4d0c  vk
+6b51ed41a0c081fcc49756282c06b08c12420a12a65de63e8cfa02b6729b3af3  params
+done r2-shared
+start r2-original
+../full/w8.bin: OK
+../prefix-model/w8-B.zkir: OK
+../prefix-model/w8-D.zkir: OK
+phase,parameters
+phase,vk
+phase,pk,vk_ms=47901.882
+layout,n=2097152,fixed=19,selectors=30,advice=8,lookup=8,ext=8388608
+phase,pk.permutation
+phase,pk.done,pk_ms=8917.232
+phase,serialization
+setup,21,103003.771,56819.114,96,2813,3892447239,1.359
+phase,prove
+phase,trace
+phase,permuted
+phase,products
+phase,trace.fft
+phase,pk.to_coeff
+phase,fixed_runs,6916667
+phase,numerator,0,4
+phase,numerator,1,4
+phase,numerator,2,4
+phase,numerator,3,4
+phase,numerator.done
+phase,open
+prove,w8,4.619,465691.934,6896,1664
+wall_s=625.96 user_s=1456.31 sys_s=73.46 maxrss_KiB=9409772 major_faults=0 exit=0
+verify,w8,5.2355,3
+wall_s=0.02 user_s=0.03 sys_s=0.00 maxrss_KiB=7680 major_faults=0 exit=0
+d4db000cec2ec1d761a3e32caa5f8f6e11c3b9a157381107eea616b6cd95c9b6  w8.proof
+43ae1550fdde1cf467d13cf83ee5f34730b30998d9022785fc92ee8debda5da2  w8.pi
+4490952ae21fb6a894ce4063a9b84ea28ca31112db977791ff10f10a7066f669  vk
+f73e4465084d6d423db1d2895070ac131de2579101e8dc6fa453323d5e1a0a4b  params
+done r2-original
+start r3-original
+../full/w8.bin: OK
+../prefix-model/w8-B.zkir: OK
+../prefix-model/w8-D.zkir: OK
+phase,parameters
+phase,vk
+phase,pk,vk_ms=47939.682
+layout,n=2097152,fixed=19,selectors=30,advice=8,lookup=8,ext=8388608
+phase,pk.permutation
+phase,pk.done,pk_ms=9291.156
+phase,serialization
+setup,21,101681.629,57230.838,96,2813,3892447239,1.656
+phase,prove
+phase,trace
+phase,permuted
+phase,products
+phase,trace.fft
+phase,pk.to_coeff
+phase,fixed_runs,6916667
+phase,numerator,0,4
+phase,numerator,1,4
+phase,numerator,2,4
+phase,numerator,3,4
+phase,numerator.done
+phase,open
+prove,w8,5.407,465408.252,6896,1664
+wall_s=624.76 user_s=1456.36 sys_s=71.29 maxrss_KiB=9409920 major_faults=0 exit=0
+verify,w8,5.5768,3
+wall_s=0.02 user_s=0.02 sys_s=0.00 maxrss_KiB=7552 major_faults=0 exit=0
+d5e47fa36dc713bc786e6d934ebe0b7d2cb178ffcd7729c98614071cb5d46c8b  w8.proof
+43ae1550fdde1cf467d13cf83ee5f34730b30998d9022785fc92ee8debda5da2  w8.pi
+bdd308427b7dc6436373ee64b234dd74b7d5b9ef9652458b3f67a3bede0d33b3  vk
+da2dd44e16f48d3d3fd233b54310a2570f7b219dfa2b27409ca63b3f777ddaa2  params
+done r3-original
+start r3-shared
+../full/w8.bin: OK
+../prefix-model/w8-B.zkir: OK
+../prefix-model/w8-D.zkir: OK
+phase,parameters
+phase,vk
+phase,pk,vk_ms=24599.873
+layout,n=1048576,fixed=19,selectors=30,advice=8,lookup=8,ext=4194304
+phase,pk.permutation
+phase,pk.done,pk_ms=4631.337
+phase,serialization
+setup,20,50939.928,29231.209,96,2813,1946290183,1.389
+phase,prove
+phase,trace
+phase,permuted
+phase,products
+phase,trace.fft
+phase,pk.to_coeff
+phase,fixed_runs,3623659
+phase,numerator,0,4
+phase,numerator,1,4
+phase,numerator,2,4
+phase,numerator,3,4
+phase,numerator.done
+phase,open
+prove,w8,4.636,224012.274,6896,1664
+wall_s=304.57 user_s=726.89 sys_s=29.85 maxrss_KiB=4734772 major_faults=0 exit=0
+verify,w8,5.8739,3
+wall_s=0.03 user_s=0.03 sys_s=0.00 maxrss_KiB=7552 major_faults=0 exit=0
+262c7138d8b3315c4434440a125ac7d8e4ad2ec0ee9214886350588ba3e4a0b7  w8.proof
+43ae1550fdde1cf467d13cf83ee5f34730b30998d9022785fc92ee8debda5da2  w8.pi
+36f3d61d1304b82b565f0d5472ac91666b872838df3d6786b36c4032757c9d22  vk
+d04dd91c5339cf6b94ed63971a33d9a654aaac5edc755c7829ef9db3aafb6c44  params
+done r3-shared
+start r4-shared
+../full/w8.bin: OK
+../prefix-model/w8-B.zkir: OK
+../prefix-model/w8-D.zkir: OK
+phase,parameters
+phase,vk
+phase,pk,vk_ms=25144.405
+layout,n=1048576,fixed=19,selectors=30,advice=8,lookup=8,ext=4194304
+phase,pk.permutation
+phase,pk.done,pk_ms=4633.144
+phase,serialization
+setup,20,51406.968,29777.549,96,2813,1946290183,1.359
+phase,prove
+phase,trace
+phase,permuted
+phase,products
+phase,trace.fft
+phase,pk.to_coeff
+phase,fixed_runs,3623659
+phase,numerator,0,4
+phase,numerator,1,4
+phase,numerator,2,4
+phase,numerator,3,4
+phase,numerator.done
+phase,open
+prove,w8,4.381,224105.346,6896,1664
+wall_s=305.68 user_s=728.20 sys_s=29.01 maxrss_KiB=4734824 major_faults=0 exit=0
+verify,w8,5.8713,3
+wall_s=0.02 user_s=0.02 sys_s=0.01 maxrss_KiB=7936 major_faults=0 exit=0
+b35de0012a518e3446674d6e0efff6cb43e4a162858eeed47e9f49eb9034f014  w8.proof
+43ae1550fdde1cf467d13cf83ee5f34730b30998d9022785fc92ee8debda5da2  w8.pi
+c362b605152ea660cb1f19f02cdf930b209597f191d59aae7f995476a6b4a0a7  vk
+14d9a592f1bdf92d716b7c7758fca9eed1f87f3787c925e833747c86488c16a7  params
+done r4-shared
+start r4-original
+../full/w8.bin: OK
+../prefix-model/w8-B.zkir: OK
+../prefix-model/w8-D.zkir: OK
+phase,parameters
+phase,vk
+phase,pk,vk_ms=48506.143
+layout,n=2097152,fixed=19,selectors=30,advice=8,lookup=8,ext=8388608
+phase,pk.permutation
+phase,pk.done,pk_ms=9049.392
+phase,serialization
+setup,21,101821.410,57555.535,96,2813,3892447239,1.412
+phase,prove
+phase,trace
+phase,permuted
+phase,products
+phase,trace.fft
+phase,pk.to_coeff
+phase,fixed_runs,6916667
+phase,numerator,0,4
+phase,numerator,1,4
+phase,numerator,2,4
+phase,numerator,3,4
+phase,numerator.done
+phase,open
+prove,w8,5.084,469297.886,6896,1664
+wall_s=629.09 user_s=1465.59 sys_s=71.82 maxrss_KiB=9409840 major_faults=0 exit=0
+verify,w8,6.4348,3
+wall_s=0.03 user_s=0.03 sys_s=0.00 maxrss_KiB=7680 major_faults=0 exit=0
+33688816ba9d3f186ffc692ef3a88be5715ea28edddb036b9f46da004e8b1186  w8.proof
+43ae1550fdde1cf467d13cf83ee5f34730b30998d9022785fc92ee8debda5da2  w8.pi
+cdffa234907dadb83f4560da16c8fc882ea659b62bac6ddd42b5d5386fcbbf28  vk
+a30a6f287a7b1d2355383c12a8e04c72f3f888332e29fdd6fc4cedebd134c3b7  params
+done r4-original
+repeat-ok

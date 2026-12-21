@@ -1,0 +1,6 @@
+phase,parameters
+phase,vk
+
+thread 'main' (16212210) panicked at midnight-zk-stdlib-2.4.0/src/lib.rs:1955:52:
+keygen_vk should not fail: Synthesis("Relation::circuit error: NotEnoughRowsAvailable { current_k: 10 }")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

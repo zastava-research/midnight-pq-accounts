@@ -1,0 +1,23 @@
+operation,case,bytes,sha256,result,detail
+activate,a-activate,84004,db078b52c4ebc186480f9ab8c6f727976aef4dfe47cac48fd93538c70665c281,accepted,"ok,845,66"
+activate,b-activate,83990,04dc228660e939b585fc9d9061c9f6b8c4dff1674c3791a280b9289387c8d934,accepted,"ok,845,66"
+activate,plain-activate,83939,137564709087a6649ccb35521330a661bd08555ac7eee0254911a6b63579c864,accepted,"ok,845,66"
+activate,a-activate.pi,61536,c9a9f49bad9948215efef6b7fe2be955ad80ac905cfb27776e44397bb2d54adb,instance,1923 fields
+activate,plain-activate.pi,61536,fe8a6f0f5abe9120ec8bea2470170f9a11fb47063dc10e2b6910d4d7eb347b26,instance,1923 fields
+rotate,a-1,305994,db461a9a498249a0bd9868c9bf467874c3b67656ce3d11b7429a128594ef7640,accepted,"ok,116,89"
+rotate,a-2,306012,9172b29905468369317acdfc55b70a4f1358a5991b7c68a49f309d8e9cb28cb4,accepted,"ok,116,89"
+rotate,b-1,306010,88019b05234580ec59ccb994a97c188311fd4298ecabbe0b188a2b127e611f95,accepted,"ok,116,89"
+rotate,b-2,306088,9c3e200cbca24c8103cd42c23e033dfeb8137b3ae234a8c25cb0a059f086eeae,accepted,"ok,116,89"
+rotate,plain-1,305920,8cdf43609a5330f31106bc9091d48591d28954772d2b0e60084bd9bf9e2b1f4b,accepted,"ok,116,89"
+rotate,a-1.pi,64768,91ff4f77beae8f1ec608c612d45f96a730ba2d505633c719403e410acf6aded7,instance,2024 fields
+rotate,plain-1.pi,64768,c894c74006f501e6b8a19d016bd73b607d6e8aa052f8cf0575d93a7077b27387,instance,2024 fields
+rotate,bad-message,305994,121308b51f9b8fab8bb02d3c59e416830fb8036c51dc870bac4c063bf492b5f3,rejected,Failed direct assertion
+rotate,bad-opening,305994,11547899b87a6fd8defb6c298fc7ad4fb135fc8c133e5fb07115736ca7f7002b,rejected,Equality constraint failed: Native(ed) != Native(ec)
+rotate,bad-signature,305994,4b60a1848ca4571024b0f6fcf39d4c870a375a0783695f28dce0ff4ecbe6da3f,rejected,Equality constraint failed: Native(44) != Native(45)
+rotate,bad-target,305994,d4ee314403faa878bc4dfa0cd411ecc77fc830e07351409b3711216fa8f7d790,rejected,Failed direct assertion
+rotate,other-approval,306012,55dede98387a228445ccf60d2f77f2f4eb67e569f833120b63128b3b0d0eee99,rejected,Failed direct assertion
+rotate,other-key,306029,9408bc04ef59908fbfefe6747c74c9bd6d3b48190db2eae84ef27bd6c197f165,rejected,Failed direct assertion
+rotate,other-opening,305980,1e57d331c230391a5146de3efe5ac7260e64acdc94855a71d08953464529c01b,rejected,Equality constraint failed: Native(2680dd90e7879789cd01f9a1603d4dbad1339e823735d522073d23ead0f31b) != Native(d54755f24c9645a359dcc7b3ea84776ffacdf65bef877a099ac1eea5ca19fb13)
+rotate,other-request,306012,18d69d01937b64767c4ce21d0281be29c00ed42f267eb05bfbb47056981d7b98,rejected,Equality constraint failed: Native(51) != Native(7e)
+rotate,stale-signature,305994,aebe95cf7a2ae34b1c5ce4c27cba54e9d09c0cc6c72ebb72c79ff6ed7e4cdf43,rejected,Failed direct assertion
+rotate,unknown-device,305994,51d94730e3deece128a57d98e8f80812fcb38f813f390bcd6d5c9663c726d69d,rejected,"Public transcript input mismatch for input 59; expected: Some(-), computed: Some(01)"

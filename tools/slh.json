@@ -1,0 +1,112 @@
+{
+  "native": {
+    "profile": "slh",
+    "arm": "B",
+    "backend": "lab",
+    "sha": "8be402ac6892d3304744137b8776eee53589459bc33828714ccc065be11754be",
+    "alpha": "f29920bafacabd2b7eb14baef0e8dde8101adb68be2abb0e7ab9d216588764e0",
+    "n": 45874,
+    "persistent": 5372,
+    "aligned": 5372,
+    "repeated": 5371,
+    "samples": {
+      "25": [
+        25,
+        23449894,
+        29361411,
+        9,
+        45874,
+        90263.884
+      ]
+    },
+    "k": 25,
+    "rows": 23449894,
+    "table": 29361411
+  },
+  "controls": {
+    "profile": "slh",
+    "arm": "B",
+    "backend": "shared-lab",
+    "sha": "8be402ac6892d3304744137b8776eee53589459bc33828714ccc065be11754be",
+    "alpha": "f29920bafacabd2b7eb14baef0e8dde8101adb68be2abb0e7ab9d216588764e0",
+    "n": 45874,
+    "persistent": 5372,
+    "aligned": 5372,
+    "repeated": 5371,
+    "samples": {
+      "24": [
+        24,
+        13438350,
+        8389891,
+        9,
+        45874,
+        41765.974
+      ]
+    },
+    "k": 24,
+    "rows": 13438350,
+    "table": 8389891
+  },
+  "check": {
+    "profile": "slh",
+    "arm": "B",
+    "passport": "SLH-DSA-SHA2-192s",
+    "source_sha": "be3f9a9fb5bb23c458df04e45614e4f9ac2ac71fa6c61407d569a3483886fb25",
+    "input_sha": "43801819550fdd15b19afaf85392e8382e6303c94033b83b81321eaf12f6bf7b",
+    "fixture_sha": "b7671feab75ac9d2895e20c5cc0badb6fb391e1cdfb893bb4e986333d4c026b9",
+    "sha": "8be402ac6892d3304744137b8776eee53589459bc33828714ccc065be11754be",
+    "alpha": "f29920bafacabd2b7eb14baef0e8dde8101adb68be2abb0e7ab9d216588764e0",
+    "ops": {
+      "constrain_bits": 1006,
+      "public_input": 3,
+      "impact": 12,
+      "sha512": 311,
+      "bytes_into_natives": 5683,
+      "div_mod_power_of_two": 2918,
+      "private_input": 1677,
+      "constrain_to_boolean": 1656,
+      "mul": 3717,
+      "add": 4515,
+      "test_eq": 5871,
+      "assert": 222,
+      "copy": 307,
+      "reconstitute_field": 945,
+      "persistent_hash": 5372,
+      "slice": 5681,
+      "cond_select": 5964,
+      "less_than": 7,
+      "neg": 7
+    },
+    "count": 45874,
+    "stats": {
+      "B": {
+        "prefix": 5681
+      }
+    },
+    "transform_ms": 1065.911,
+    "mode": "check",
+    "reference": {
+      "rows": 23449894,
+      "k": 25,
+      "ir_sha256": "8be402ac6892d3304744137b8776eee53589459bc33828714ccc065be11754be",
+      "byte_slices": 5681
+    },
+    "binary_sha": "1eeda0d6a95c9ae5a733086c5959e383e5086d6e9aab3ecd7d43e39abce011d7",
+    "runtime": {
+      "contract": {
+        "valid": "accepted",
+        "different challenge": "rejected",
+        "different registered root": "rejected",
+        "changed randomiser": "rejected",
+        "changed FORS": "rejected",
+        "changed WOTS": "rejected",
+        "changed authentication path": "rejected"
+      },
+      "binary_ir": {
+        "valid": "accepted",
+        "changed WOTS": "rejected"
+      },
+      "shake_calls": {}
+    }
+  }
+}

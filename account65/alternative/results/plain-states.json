@@ -1,0 +1,30 @@
+[
+  {
+    "id": "plain-activate",
+    "operation": "activate_initial_device_with_mldsa65",
+    "bytes": 83939,
+    "sha256": "137564709087a6649ccb35521330a661bd08555ac7eee0254911a6b63579c864",
+    "round": "1",
+    "enc_key": "de000e95ce2757b75ee3dd62fcb8e5470cc8d7326606680fbf5f4d243db938ec",
+    "inbox_count": "0",
+    "view_revision": "0",
+    "device_count": "1",
+    "device_nonce": "0",
+    "device_entry": "19a7491556d5b6efc1b15048e98f85cb49b301ab07aedef6f04e2e32a2a94387",
+    "device_epoch": "0"
+  },
+  {
+    "id": "plain-1",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "bytes": 305920,
+    "sha256": "8cdf43609a5330f31106bc9091d48591d28954772d2b0e60084bd9bf9e2b1f4b",
+    "round": "2",
+    "enc_key": "3806c0e121a3a4eaa008297c7a5299a5961b6790ea2d40c0f34b1d6762795759",
+    "inbox_count": "0",
+    "view_revision": "2",
+    "device_count": "1",
+    "device_nonce": "1",
+    "device_entry": "4199df77e1f2bec21331f751645f66672e82990785f6aa6c35e48fd870b29f17",
+    "device_epoch": "0"
+  }
+]

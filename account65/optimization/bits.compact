@@ -1,0 +1,11 @@
+pragma language_version >= 0.27.0;
+import CompactStandardLibrary;
+export ledger out: Boolean;
+witness x(): Boolean;
+witness y(): Boolean;
+export circuit check(): [] {
+  const a = x();
+  const b = y();
+  out = disclose(a && b);
+  assert(!a && b,"witness constants");
+}

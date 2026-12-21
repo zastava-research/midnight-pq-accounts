@@ -1,0 +1,50 @@
+{
+  "mode": "proof-erased state simulation",
+  "verifyContractProofs": false,
+  "enforceBalancing": false,
+  "network": "undeployed",
+  "address": "a7be8541992b0a63d4cb254323374e29a3299a8bfba780918485dcb799e63bef",
+  "keys": {
+    "activate_initial_device_with_mldsa65": "7f8f842336089868df1e849ae7201699b8fad5e5fa3e0b982526903310461adc",
+    "rotate_enc_key_with_mldsa65": "0bff505059a2d5eeccc9138b1c9432370175c4baba2f02b0f66f5e7993b2569e"
+  },
+  "binaries": {
+    "activate_initial_device_with_mldsa65": "1cdb72750ec137adbc73b3f75a1ea405b5b99cc44c4f1e0408686b956deefbe7",
+    "rotate_enc_key_with_mldsa65": "39e47766a14e0c0e6c47ab48febbe8d124265352ab2ae5f2779e0db3cb5bd0f0"
+  },
+  "operations": [
+    {
+      "operation": "activate_initial_device_with_mldsa65",
+      "vm": "ok,844,56",
+      "nonzeroBindingRequested": true,
+      "step": 0,
+      "round": 1,
+      "view_revision": 0,
+      "nonce": 0,
+      "enc_key": "de000e95ce2757b75ee3dd62fcb8e5470cc8d7326606680fbf5f4d243db938ec",
+      "device": "c98b021b9d445a85a672491b9ae82f04bb78646a95659a6697f986bb05d7fca8"
+    },
+    {
+      "operation": "rotate_enc_key_with_mldsa65",
+      "vm": "ok,116,80",
+      "nonzeroBindingRequested": true,
+      "step": 1,
+      "round": 2,
+      "view_revision": 2,
+      "nonce": 1,
+      "enc_key": "d7cc163ec5d5d7ffb261b7663527116bd341a8d9a939b865397643ce949f9f3f",
+      "device": "bf9b207359c8345b7f801647e45a4aa0c893d57f9a73ecb78cd9f91d29c25577"
+    },
+    {
+      "operation": "rotate_enc_key_with_mldsa65",
+      "vm": "ok,116,80",
+      "nonzeroBindingRequested": true,
+      "step": 2,
+      "round": 3,
+      "view_revision": 3,
+      "nonce": 2,
+      "enc_key": "783df1a8b3fcce396030a25143614b59faba4011232e572832fa5b018cfa828b",
+      "device": "ac95d1da0ff59a2edcfe2d3106af922543edcc05b2fd1c8a276fe2e6553c4cc3"
+    }
+  ]
+}

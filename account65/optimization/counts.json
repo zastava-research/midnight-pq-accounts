@@ -1,0 +1,36 @@
+[
+  {
+    "and": 168960,
+    "and_binary_gates": 168960,
+    "bool_encode": 10472,
+    "bool_neg": 110498,
+    "de_morgan": 94963,
+    "expected_delta": 109175,
+    "instructions": 1833022,
+    "logic_select": 193804,
+    "materialized": 1323,
+    "one_immediate_complement": 107722,
+    "or": 215040,
+    "or_binary_gates": 215040,
+    "sha256": "6f1b491a80d304c1e6f48a6707fba78af0249bfaf2527f149fa9a442bd93bbcd",
+    "xor": 924336,
+    "xor_binary_gates": 1152448
+  },
+  {
+    "and": 168960,
+    "and_binary_gates": 168960,
+    "bool_encode": 10472,
+    "bool_neg": 110498,
+    "de_morgan": 94963,
+    "expected_delta": 109175,
+    "instructions": 1826478,
+    "logic_select": 193804,
+    "materialized": 1323,
+    "one_immediate_complement": 107722,
+    "or": 215040,
+    "or_binary_gates": 215040,
+    "sha256": "8aae86fcf93629b820bfe7d374fbd2b3f42a260c759c6274ffc9dbbad6976be8",
+    "xor": 924336,
+    "xor_binary_gates": 1152448
+  }
+]

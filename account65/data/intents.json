@@ -1,0 +1,122 @@
+[
+  {
+    "id": "a-1",
+    "label": "a",
+    "credential": [
+      "51763944809351681608307567353694533328201044210734895752306207102764176345",
+      "14",
+      "50592149195100217294606969992992963382941372201326911366057139680157370120926"
+    ],
+    "operation": "rotate_enc_key_with_mldsa65",
+    "challenge": "7e95b54c427ba63d1755702d95864c57a6f2c8d66b2eece867c30eaa92b55169",
+    "payload": "bd96dc17c4f603a278478de8896119084d22bf00ba64729bc2d186763fea5421",
+    "network": "65d09baa1beb2d87a1298a246d60ad6c0ace7f514a5c41669e76d677a707b289",
+    "address": "49a035ead16852236513757120d4ccb60ee40f8fedeb78c63d5b7c2a6971f4fb",
+    "device_id": 0,
+    "device_epoch": 0,
+    "use_counter": 0,
+    "nonce": 0,
+    "view_revision": 0,
+    "round": 1
+  },
+  {
+    "id": "a-2",
+    "label": "a",
+    "credential": [
+      "51763944809351681608307567353694533328201044210734895752306207102764176345",
+      "14",
+      "50592149195100217294606969992992963382941372201326911366057139680157370120926"
+    ],
+    "operation": "rotate_enc_key_with_mldsa65",
+    "challenge": "51fbad3367a9ec39989cbf538d0f1b5fdf12fafcc1b9fa3ca342b98c21cffb54",
+    "payload": "8094eab0495bde3496de5fd5f256aa28a98d59fe3f91810b2f7ab4dfeddce619",
+    "network": "65d09baa1beb2d87a1298a246d60ad6c0ace7f514a5c41669e76d677a707b289",
+    "address": "49a035ead16852236513757120d4ccb60ee40f8fedeb78c63d5b7c2a6971f4fb",
+    "device_id": 0,
+    "device_epoch": 0,
+    "use_counter": 1,
+    "nonce": 1,
+    "view_revision": 2,
+    "round": 2
+  },
+  {
+    "id": "a-3",
+    "label": "a",
+    "credential": [
+      "51763944809351681608307567353694533328201044210734895752306207102764176345",
+      "14",
+      "50592149195100217294606969992992963382941372201326911366057139680157370120926"
+    ],
+    "operation": "append_inbox_with_mldsa65",
+    "challenge": "0e2cc5e7f9e2e2f1044b0e7e93d0b64d4278d24e7b28ecf8283a556fd5d6c0b5",
+    "payload": "e13d470bae0f7d044ecf77f4afb932bedc1b15a14cdf729e83921afa45302f1164f9f193fd1625362ce5494964660dfe09a0aeb6926c802985333210ad00446c90f178e7df7227ad7fd2027c771243cb634456ca9971038ce7f27eaa3c854b37d9349843fc99f1d8a5f9f5ffdb569d505218486112cc03a5bcc92e41da1827ced216a44425b60df0d5e8d49325220a270212d67a04cb63f09978f0b4ba95fbebf885c8cb675d74c1398ca44b684d6d338250fa3ece9d7e3fcff0c39b3b4e0bf8",
+    "network": "65d09baa1beb2d87a1298a246d60ad6c0ace7f514a5c41669e76d677a707b289",
+    "address": "49a035ead16852236513757120d4ccb60ee40f8fedeb78c63d5b7c2a6971f4fb",
+    "device_id": 0,
+    "device_epoch": 0,
+    "use_counter": 2,
+    "nonce": 2,
+    "view_revision": 3,
+    "round": 3
+  },
+  {
+    "id": "b-1",
+    "label": "b",
+    "credential": [
+      "395131917770864464142203928613141657325207993508958675853170005211553152708",
+      "191",
+      "11746800515097503945696091327605133881866132212149518344017111405921218294907"
+    ],
+    "operation": "rotate_enc_key_with_mldsa65",
+    "challenge": "aa8a1e863444971d0d6a99da89fa63ae114e51dfe6f84ed67afcc768456ba183",
+    "payload": "8fa9733b5a2025740be2fcf80197ab01673b9eb2ebe7885e2d99afa3d1276e74",
+    "network": "65d09baa1beb2d87a1298a246d60ad6c0ace7f514a5c41669e76d677a707b289",
+    "address": "6b32da4b4db49d8519c7f4384281dc20dfad46f1c60f74ef1e83c9bd03d35113",
+    "device_id": 0,
+    "device_epoch": 0,
+    "use_counter": 0,
+    "nonce": 0,
+    "view_revision": 0,
+    "round": 1
+  },
+  {
+    "id": "b-2",
+    "label": "b",
+    "credential": [
+      "395131917770864464142203928613141657325207993508958675853170005211553152708",
+      "191",
+      "11746800515097503945696091327605133881866132212149518344017111405921218294907"
+    ],
+    "operation": "rotate_enc_key_with_mldsa65",
+    "challenge": "f92512620e5f8c05eab01ab98cb897e7b2b7b324063ac283ef7360356808687e",
+    "payload": "b0e27ba747ba39d5999b3f47a3a16caa0ad19ce69dc32f7a7b72c4feb32f7333",
+    "network": "65d09baa1beb2d87a1298a246d60ad6c0ace7f514a5c41669e76d677a707b289",
+    "address": "6b32da4b4db49d8519c7f4384281dc20dfad46f1c60f74ef1e83c9bd03d35113",
+    "device_id": 0,
+    "device_epoch": 0,
+    "use_counter": 1,
+    "nonce": 1,
+    "view_revision": 2,
+    "round": 2
+  },
+  {
+    "id": "b-3",
+    "label": "b",
+    "credential": [
+      "395131917770864464142203928613141657325207993508958675853170005211553152708",
+      "191",
+      "11746800515097503945696091327605133881866132212149518344017111405921218294907"
+    ],
+    "operation": "append_inbox_with_mldsa65",
+    "challenge": "d7b24e95ebc9f44c64135c9560549e9e4debebe3ce118f60b52774bcfdb0556b",
+    "payload": "a0e96c17751320faa7e2c498c8ebbfaccc8603d7d221bdf01d4a98aefed6f99b004cb18df924fd8d73058758dd480dd5f701c3fe36f9a35b62e54a9d7b58fc63029d0a39d29d3c0893a4f57463280b2c676cbc8c284bea6687cb55090b100a1d3a372a6ec1f5988880aec8e72e7c4ca5a326521e221fe7742ca10e55c6350c26255be7c4d45be0b852fc4706be076c703b226839391ca7cc681a0b93f49ce068741d217d69288d576b427246cd554a7a388c9f2a43809652f3f13b27ae7da617",
+    "network": "65d09baa1beb2d87a1298a246d60ad6c0ace7f514a5c41669e76d677a707b289",
+    "address": "6b32da4b4db49d8519c7f4384281dc20dfad46f1c60f74ef1e83c9bd03d35113",
+    "device_id": 0,
+    "device_epoch": 0,
+    "use_counter": 2,
+    "nonce": 2,
+    "view_revision": 3,
+    "round": 3
+  }
+]

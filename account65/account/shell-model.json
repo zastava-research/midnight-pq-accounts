@@ -1,0 +1,72 @@
+{
+  "activation": {
+    "k": 20,
+    "assigned": 947268,
+    "lookup": 852227,
+    "unusable": 7,
+    "instructions": 149,
+    "ir": "e52ed0d9459d2b5d3b45144dc133dc9c5019ff3bb7f7df7d938b427b6bdc05d9",
+    "checks": [
+      "ok,844,56",
+      "ok,844,56"
+    ]
+  },
+  "rotate_shell": {
+    "k": 17,
+    "assigned": 99020,
+    "lookup": 98563,
+    "unusable": 7,
+    "instructions": 48036,
+    "ir": "6d556f6c985507062f0f2a6e4cbd6994d5abe8d98cc94be0d686f127616019cb",
+    "checks": [
+      "ok,116,80",
+      "ok,116,80",
+      "ok,116,80",
+      "ok,116,80"
+    ]
+  },
+  "lowered_shell": {
+    "k": 17,
+    "assigned": 90410,
+    "lookup": 98563,
+    "unusable": 7,
+    "instructions": 47976,
+    "ir": "67a75c1a03a5cbe2ecccf496a12a1066f007adfa4a60806fbe2a8c90765c7723",
+    "checks": [
+      "ok,116,80",
+      "ok,116,80",
+      "ok,116,80",
+      "ok,116,80"
+    ]
+  },
+  "append_shell": {
+    "k": 17,
+    "assigned": 103205,
+    "lookup": 98563,
+    "unusable": 7,
+    "instructions": 48048,
+    "ir": "9edc185f50d759df9e9130df621b93e94f344ab63597ccc136aa891f6ef73fbe",
+    "checks": [
+      "ok,121,83",
+      "ok,121,83"
+    ]
+  },
+  "lowering": {
+    "coalesced": 30,
+    "join": 30,
+    "pruned": 151,
+    "reuse": 30,
+    "split": 30
+  },
+  "verifier_only": {
+    "bad-signature": "ok,116,80",
+    "bad-opening": "ok,116,80",
+    "other-opening": "ok,116,80",
+    "other-request": "ok,116,80"
+  },
+  "same_public_instance_sha256": {
+    "a-1": "2565862789ba1b4d38a8a01f9f512d062320ad96cf2af42c700a1ee0c219fdb7",
+    "bad-opening": "2565862789ba1b4d38a8a01f9f512d062320ad96cf2af42c700a1ee0c219fdb7",
+    "other-opening": "2565862789ba1b4d38a8a01f9f512d062320ad96cf2af42c700a1ee0c219fdb7"
+  }
+}

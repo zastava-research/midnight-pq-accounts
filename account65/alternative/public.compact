@@ -1,0 +1,27 @@
+pragma language_version >= 0.27.0;
+import CompactStandardLibrary;
+export ledger accepted: Vector<5, Field>;
+export ledger credential: Vector<3, Field>;
+export ledger openingRegistered: Vector<842,Field>;
+constructor(id: Vector<2, Field>) {
+  credential = disclose([id[0], id[1], 0 as Field]);
+}
+export circuit certify(opening: Vector<842, Field>): [] {
+  assert(credential[2] == (0 as Field), "already registered");
+  const hash = persistentHash<Vector<842, Field>>(opening) as Vector<32, Uint<8>>;
+  const lo = slice<31>(hash, 0) as Bytes<31> as Field;
+  const hi = hash[31] as Field;
+  assert(credential[0] == disclose(lo) && credential[1] == disclose(hi), "incorrect durable credential");
+  credential = disclose([lo, hi, 1 as Field]);
+  openingRegistered = disclose(opening);
+}
+witness chunk(): Vector<256, Field>;
+witness tail(): Vector<132,Field>;
+export circuit verify(statement: Vector<5, Field>, sig: Vector<107, Field>): [] {
+  assert(credential[2] == (1 as Field), "uncertified key");
+  assert(credential == disclose([statement[0], statement[1], statement[2]]), "wrong registered key");
+  assert(openingRegistered[0] != (0 as Field), "invalid key");
+  for (const i of 0..183) { chunk(); }
+  tail();
+  accepted = disclose(statement);
+}

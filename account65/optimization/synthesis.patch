@@ -1,0 +1,256 @@
+--- a/midnight-zkir-3.2.0/src/ir_vm.rs
++++ b/midnight-zkir-3.2.0/src/ir_vm.rs
+@@ -933,14 +933,17 @@ impl Relation for IrSource {
+         let binding_input_value = witness.as_ref().map(|preproc| preproc.binding_input);
+         let comm_comm_value = witness.as_ref().map(|preproc| preproc.comm_comm);
+
+-        let mut memory: HashMap<Identifier, CircuitValue> = HashMap::new();
++        // (v, true) stands for the complement of the assigned Boolean v.
++        // This polarity is known from the instruction stream before proving.
++        type SynthMemory = HashMap<Identifier, (CircuitValue, bool)>;
++        let mut memory: SynthMemory = HashMap::new();
+         // Single entry per synthesis. Never branch on witness values.
+         let mut first_key: Option<(Vec<usize>,Vec<Operand>)> = None;
+         let mut first_state = None;
+
+         for (id, value) in self.inputs.iter().zip(input_values) {
+             let assigned = assign_incircuit(std, layouter, &id.val_t, &[value])?[0].clone();
+-            memory.insert(id.name.clone(), assigned);
++            memory.insert(id.name.clone(), (assigned, false));
+         }
+
+         let binding_input = std.assign(layouter, binding_input_value)?;
+@@ -948,9 +951,9 @@ impl Relation for IrSource {
+         let mut outputs = Vec::new();
+
+         fn idx<'a>(
+-            memory: &'a HashMap<Identifier, CircuitValue>,
++            memory: &'a SynthMemory,
+             id: &Identifier,
+-        ) -> Result<&'a CircuitValue, Error> {
++        ) -> Result<&'a (CircuitValue, bool), Error> {
+             memory
+                 .get(id)
+                 .ok_or_else(|| Error::Synthesis(format!("value {id:?} not in memory")))
+@@ -959,47 +962,50 @@ impl Relation for IrSource {
+         fn resolve_operand<'a>(
+             std: &ZkStdLib,
+             layouter: &mut impl Layouter<outer::Scalar>,
+-            memory: &'a HashMap<Identifier, CircuitValue>,
++            memory: &'a SynthMemory,
+             operand: &'a Operand,
+         ) -> Result<CircuitValue, Error> {
+             match operand {
+-                Operand::Variable(id) => idx(memory, id).cloned(),
++                Operand::Variable(id) => {
++                    let (v, flip) = idx(memory, id)?;
++                    if *flip {
++                        let bit = AssignedBit::try_from(v.clone())?;
++                        std.not(layouter, &bit).map(CircuitValue::Bool)
++                    } else {
++                        Ok(v.clone())
++                    }
++                }
+                 Operand::Immediate(imm) => {
+                     std.assign_fixed(layouter, imm.0).map(CircuitValue::Native)
+                 }
+             }
+         }
+
+-        fn resolve_bit_list(
+-            std: &ZkStdLib,
+-            layouter: &mut impl Layouter<outer::Scalar>,
+-            memory: &HashMap<Identifier, CircuitValue>,
+-            operands: &[Operand],
+-        ) -> Result<Vec<AssignedBit<outer::Scalar>>, Error> {
+-            if operands.is_empty() {
+-                return Err(Error::Synthesis(
+-                    "Boolean gate requires at least one input".into(),
+-                ));
+-            }
+-            operands
+-                .iter()
+-                .map(|op| {
+-                    let val = resolve_operand(std, layouter, memory, op)?;
+-                    AssignedBit::try_from(val)
+-                })
+-                .collect()
++        // Boolean operations can consume the polarity directly.
++        fn signed_bit(
++            memory: &SynthMemory,
++            op: &Operand,
++        ) -> Result<(AssignedBit<outer::Scalar>, bool), Error> {
++            // Immediates resolve to Native, which the original Bool gates reject.
++            let Operand::Variable(id) = op else {
++                return Err(Error::Synthesis("Expected Boolean operand".into()));
++            };
++            let (cell, flip) = idx(memory, id)?;
++            Ok((AssignedBit::try_from(cell.clone())?, *flip))
+         }
+
+-        let mem_insert = |id: Identifier,
+-                          cell: CircuitValue,
+-                          mem: &mut HashMap<Identifier, CircuitValue>|
++        let insert_signed = |id: Identifier, cell: CircuitValue, flip: bool, mem: &mut SynthMemory|
+          -> Result<(), Error> {
+             // If id exists in the witness memory, make sure the value that
+             // we are inserting is the same.
+             // Miguel: This seems unnecessary to me. I would fail when calling
+             // `mem_insert` with an id that exists in the witness memory.
+             witness.as_ref()
+-                .zip(cell.value())
++                .zip(cell.value().map(|v| match (v, flip) {
++                    (IrValue::Bool(b), true) => IrValue::Bool(!b),
++                    (v, false) => v,
++                    _ => unreachable!("polarity only applies to Bool"),
++                }))
+                 .error_if_known_and(|(preproc, v)| {
+                     if let Some(expected) = preproc.memory.get(&id) && *expected != *v  {
+                         error!(id = ?id, expected = ?expected, actual = ?v, "Misalignment between `prepare` and `synthesize` runs. This is a bug.");
+@@ -1008,10 +1014,12 @@ impl Relation for IrSource {
+                     false
+                 })?;
+
+-            mem.insert(id, cell);
++            mem.insert(id, (cell, flip));
+             Ok(())
+         };
+
++        let mem_insert = |id, cell, mem: &mut SynthMemory| insert_signed(id, cell, false, mem);
++
+         let pi_push = |cell: AssignedNative<outer::Scalar>,
+                        pis: &mut Vec<AssignedNative<outer::Scalar>>|
+          -> Result<(), Error> {
+@@ -1201,6 +1209,13 @@ impl Relation for IrSource {
+                     mem_insert(output.clone(), result, &mut memory)?;
+                 }
+                 I::Neg { a, output } => {
++                    if let Operand::Variable(id) = a {
++                        if let (CircuitValue::Bool(bit), flip) = idx(&memory, id)? {
++                            let cell = CircuitValue::Bool(bit.clone());
++                            insert_signed(output.clone(), cell, !*flip, &mut memory)?;
++                            continue;
++                        }
++                    }
+                     let a_val = resolve_operand(std, layouter, &memory, a)?;
+                     let result = neg_incircuit(std, layouter, &a_val)?;
+                     mem_insert(output.clone(), result, &mut memory)?;
+@@ -1218,20 +1233,47 @@ impl Relation for IrSource {
+                     let result = CircuitValue::Native(std.convert(layouter, &neg_bit)?);
+                     mem_insert(output.clone(), result, &mut memory)?;
+                 }
+-                I::And { inputs, output } => {
+-                    let bits = resolve_bit_list(std, layouter, &memory, inputs)?;
+-                    let result = CircuitValue::Bool(std.and(layouter, &bits)?);
+-                    mem_insert(output.clone(), result, &mut memory)?;
+-                }
+-                I::Or { inputs, output } => {
+-                    let bits = resolve_bit_list(std, layouter, &memory, inputs)?;
+-                    let result = CircuitValue::Bool(std.or(layouter, &bits)?);
+-                    mem_insert(output.clone(), result, &mut memory)?;
++                I::And { inputs, output } | I::Or { inputs, output } => {
++                    let is_or = matches!(ins, I::Or { .. });
++                    let (first, rest) = inputs.split_first()
++                        .ok_or_else(|| Error::Synthesis("Empty Boolean gate".into()))?;
++                    let (mut a, mut flip_a) = signed_bit(&memory, first)?;
++                    for op in rest {
++                        let (b, flip_b) = signed_bit(&memory, op)?;
++                        if flip_a == flip_b {
++                            // De Morgan when both are complemented.
++                            a = if is_or ^ flip_a {
++                                std.or(layouter, &[a, b])?
++                            } else {
++                                std.and(layouter, &[a, b])?
++                            };
++                        } else {
++                            // (!x & y) = x ? 0 : y.  (!x | y) = x ? y : 1.
++                            let (x, y) = if flip_a { (a, b) } else { (b, a) };
++                            let c: AssignedBit<outer::Scalar> = std.assign_fixed(layouter, is_or)?;
++                            a = if is_or {
++                                std.select(layouter, &x, &y, &c)?
++                            } else {
++                                std.select(layouter, &x, &c, &y)?
++                            };
++                            flip_a = false;
++                        }
++                    }
++                    insert_signed(output.clone(), CircuitValue::Bool(a), flip_a, &mut memory)?;
+                 }
+                 I::Xor { inputs, output } => {
+-                    let bits = resolve_bit_list(std, layouter, &memory, inputs)?;
++                    if inputs.is_empty() {
++                        return Err(Error::Synthesis("Empty Boolean gate".into()));
++                    }
++                    let mut bits = Vec::with_capacity(inputs.len());
++                    let mut flip = false;
++                    for op in inputs {
++                        let (bit, f) = signed_bit(&memory, op)?;
++                        bits.push(bit);
++                        flip ^= f;
++                    }
+                     let result = CircuitValue::Bool(std.xor(layouter, &bits)?);
+-                    mem_insert(output.clone(), result, &mut memory)?;
++                    insert_signed(output.clone(), result, flip, &mut memory)?;
+                 }
+                 I::LessThan { a, b, bits, output } => {
+                     // Adding mod 2 to meet library constraint that this is even
+@@ -1413,7 +1455,7 @@ impl Relation for IrSource {
+                     let bytes: Vec<AssignedByte<outer::Scalar>> =
+                         resolve_operand(std, layouter, &memory, bytes)?.try_into()?;
+                     let x = from_bytes_incircuit(std, layouter, val_t, &bytes)?;
+-                    memory.insert(output.clone(), x);
++                    memory.insert(output.clone(), (x, false));
+                 }
+                 I::FromBytes32 {
+                     val_t,
+@@ -1425,7 +1467,7 @@ impl Relation for IrSource {
+                     let bytes =
+                         circuit_value_to_bytes32(resolve_operand(std, layouter, &memory, bytes)?)?;
+                     let x = from_bytes_incircuit(std, layouter, val_t, &bytes)?;
+-                    memory.insert(output.clone(), x);
++                    memory.insert(output.clone(), (x, false));
+                 }
+                 I::Reverse { bytes, output } | I::ReverseBytes { bytes, output } => {
+                     // The deprecated `ReverseBytes` instruction is the ZKIR 3.0
+@@ -1433,7 +1475,7 @@ impl Relation for IrSource {
+                     let bytes = resolve_operand(std, layouter, &memory, bytes)?;
+                     let mut bytes: Vec<AssignedByte<outer::Scalar>> = bytes.try_into()?;
+                     bytes.reverse();
+-                    memory.insert(output.clone(), CircuitValue::Bytes(bytes));
++                    memory.insert(output.clone(), (CircuitValue::Bytes(bytes), false));
+                 }
+                 I::Slice {
+                     bytes,
+@@ -1508,8 +1550,8 @@ impl Relation for IrSource {
+                     let high = CircuitValue::Native(std.convert(layouter, &bytes[31])?);
+                     bytes[31] = std.assign_fixed(layouter, 0u8)?;
+                     let low = from_bytes_incircuit(std, layouter, &IrType::Native, &bytes)?;
+-                    memory.insert(outputs.0.clone(), low);
+-                    memory.insert(outputs.1.clone(), high);
++                    memory.insert(outputs.0.clone(), (low, false));
++                    memory.insert(outputs.1.clone(), (high, false));
+                 }
+                 I::Bytes32FromLowHigh { inputs, output } => {
+                     let low = resolve_operand(std, layouter, &memory, &inputs.0)?;
+@@ -1520,7 +1562,7 @@ impl Relation for IrSource {
+                     std.assert_equal_to_fixed(layouter, &bytes_low[31], 0u8)?;
+                     let mut out_bytes = bytes_low;
+                     out_bytes[31] = std.convert(layouter, &high)?;
+-                    memory.insert(output.clone(), CircuitValue::Bytes(out_bytes.to_vec()));
++                    memory.insert(output.clone(), (CircuitValue::Bytes(out_bytes.to_vec()), false));
+                 }
+                 I::Nth {
+                     bytes,
+@@ -1614,8 +1656,10 @@ impl Relation for IrSource {
+
+             let mut preimage = vec![comm_comm_rand];
+             for id in &self.inputs {
+-                if let Some(val) = memory.get(&id.name) {
+-                    for cv in encode_incircuit(std, layouter, val)? {
++                if memory.contains_key(&id.name) {
++                    let op = Operand::Variable(id.name.clone());
++                    let val = resolve_operand(std, layouter, &memory, &op)?;
++                    for cv in encode_incircuit(std, layouter, &val)? {
+                         let x: AssignedNative<_> = cv.try_into()?;
+                         preimage.push(x);
+                     }

@@ -1,0 +1,86 @@
+[
+  {
+    "action": "rotate_enc_key",
+    "name": "base",
+    "device": "742067b3d86c22c44757bae4b614f6dea47460061d978c7a5728c19e4d9a7367",
+    "message": "21741ad3786c68bd2ecdd839bb3d1df357585cf82475a10e06142d8618b2c693"
+  },
+  {
+    "action": "rotate_enc_key",
+    "name": "id",
+    "device": "516ba879c0e06706d26337f70de05d03049a5cea2f28b70cc05b1fa2eef587b5",
+    "message": "b09e87e9468e9c89e688ad514fc353850507258b5da2d6bf3a15a521a07409fe"
+  },
+  {
+    "action": "rotate_enc_key",
+    "name": "epoch",
+    "device": "48dfc2eba188b295832b4eb38a38c9ace5bded25fc6be226004297a33e3eb047",
+    "message": "092edc28930fcfd5edf17cc7531abb08414a2fde4a74640ef7561cac692c0d2e"
+  },
+  {
+    "action": "rotate_enc_key",
+    "name": "view",
+    "device": "742067b3d86c22c44757bae4b614f6dea47460061d978c7a5728c19e4d9a7367",
+    "message": "caecbbdde43618063bb93f85a065c30246f04b945960cf96032695ba630664f1"
+  },
+  {
+    "action": "rotate_enc_key",
+    "name": "nonce",
+    "device": "742067b3d86c22c44757bae4b614f6dea47460061d978c7a5728c19e4d9a7367",
+    "message": "11c983622f82ac87e968e36d1273c408076242981a8a77a8691d161f24288db9"
+  },
+  {
+    "action": "rotate_enc_key",
+    "name": "counter",
+    "device": "f7e727a12adebde548374b80d408f58f191225a2768d63236fad4d3415bf2000",
+    "message": "21741ad3786c68bd2ecdd839bb3d1df357585cf82475a10e06142d8618b2c693"
+  },
+  {
+    "action": "rotate_enc_key",
+    "name": "max-encoding",
+    "device": "b19638d9d010a3ad38d471db92f39bebc4d90930d968c4fe12789c3a358647fe",
+    "message": "fd490aebf545dc0851d8737e9fde80097f05fa2539a27f1c15b415b8b651c77e"
+  },
+  {
+    "action": "append_inbox",
+    "name": "base",
+    "device": "742067b3d86c22c44757bae4b614f6dea47460061d978c7a5728c19e4d9a7367",
+    "message": "bb5cbb4757834fbe0372b979b9d78bc8834c23191c13e27961369443776ce9eb"
+  },
+  {
+    "action": "append_inbox",
+    "name": "id",
+    "device": "516ba879c0e06706d26337f70de05d03049a5cea2f28b70cc05b1fa2eef587b5",
+    "message": "70e55e7bada910336c51ceb85e67ec3526db31692bdb7da5ba9708e44e832f52"
+  },
+  {
+    "action": "append_inbox",
+    "name": "epoch",
+    "device": "48dfc2eba188b295832b4eb38a38c9ace5bded25fc6be226004297a33e3eb047",
+    "message": "0ae4ba1b87da7dac7e5beaa9665b2840c93ef45288f8473506cc8f2d5a5f7537"
+  },
+  {
+    "action": "append_inbox",
+    "name": "view",
+    "device": "742067b3d86c22c44757bae4b614f6dea47460061d978c7a5728c19e4d9a7367",
+    "message": "e0d39f3476a736922cb1eeee20cf204496cecb0f954013041b0bcd4435392689"
+  },
+  {
+    "action": "append_inbox",
+    "name": "nonce",
+    "device": "742067b3d86c22c44757bae4b614f6dea47460061d978c7a5728c19e4d9a7367",
+    "message": "88cdc74cee7952eeda47d7e511fb6ef4f96f04c160c70d8d9f41ab00110a97f7"
+  },
+  {
+    "action": "append_inbox",
+    "name": "counter",
+    "device": "f7e727a12adebde548374b80d408f58f191225a2768d63236fad4d3415bf2000",
+    "message": "bb5cbb4757834fbe0372b979b9d78bc8834c23191c13e27961369443776ce9eb"
+  },
+  {
+    "action": "append_inbox",
+    "name": "max-encoding",
+    "device": "b19638d9d010a3ad38d471db92f39bebc4d90930d968c4fe12789c3a358647fe",
+    "message": "2404a1c1158893ea50ebb81df7bdafed076f867e22639be18a4b8587cca0c486"
+  }
+]

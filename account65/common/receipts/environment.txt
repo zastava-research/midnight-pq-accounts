@@ -1,0 +1,7 @@
+2026-12-21 13:07:21 UTC
+Linux 6.8.0-138-generic x86_64
+runner=common-prover k=21 rayon=3 tokio=1 arenas=2
+model name	: AMD EPYC-Genoa Processor
+MemTotal:       15982924 kB
+MemAvailable:   13366492 kB
+rustc 1.98.1 (48a229cea 2026-09-01)

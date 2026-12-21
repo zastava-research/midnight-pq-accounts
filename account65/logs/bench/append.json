@@ -1,0 +1,43 @@
+{
+  "assigned": 1989270,
+  "cases": {
+    "a-3": "accepted",
+    "b-3": "accepted"
+  },
+  "delta_vs_archived": {
+    "assigned": 0,
+    "headroom": 0,
+    "lookup": 0,
+    "returned_k": 0,
+    "unusable": 0
+  },
+  "engine": "logic",
+  "headroom": 107875,
+  "instance_sha256": "67122ace0d6d76b6291086c5734a960009a6e152a386305bacbd20c565a49989",
+  "instances": {
+    "a-3": "67122ace0d6d76b6291086c5734a960009a6e152a386305bacbd20c565a49989",
+    "b-3": "3ac600f55c71a34b3237fc4c1b9c7e528afa8cccb69d7d9a36bc3960679cecd9"
+  },
+  "ir_sha256": "09cbbf5e1220425f9c6d204705bb931ee5d0af1545f1c50ab9c303be55fade68",
+  "lookup": 1769731,
+  "operation": "append",
+  "preimage_sha256": "6b9218dbf7673a423cb158f7870275c49c09183a516d5e66c530eb4bc6801599",
+  "proof": {
+    "environment": [
+      "2026-12-21 09:53:07 UTC",
+      "Linux 6.8.0-138-generic x86_64",
+      "runner=logic k=21 rayon=3 tokio=1",
+      "model name\t: AMD EPYC-Genoa Processor",
+      "MemTotal:       15982924 kB",
+      "MemAvailable:   13500968 kB",
+      "rustc 1.98.1 (48a229cea 2026-09-01)"
+    ],
+    "peak_KiB": 9038140,
+    "proof_bytes": 5392,
+    "prove_ms": 358878.943,
+    "public_controls_rejected": 3
+  },
+  "returned_k": 21,
+  "unexpected": [],
+  "unusable": 7
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "plain",
+    "reason": "wrong label at activation",
+    "layer": "generated Account JS",
+    "result": "rejected"
+  },
+  {
+    "id": "plain-1",
+    "reason": "edited message",
+    "layer": "generated Account JS",
+    "result": "rejected"
+  },
+  {
+    "id": "plain-1",
+    "reason": "edited payload",
+    "layer": "generated Account JS",
+    "result": "rejected"
+  },
+  {
+    "id": "plain-1",
+    "reason": "edited registered key",
+    "layer": "generated Account JS",
+    "result": "rejected"
+  },
+  {
+    "id": "plain-1",
+    "reason": "unregistered device",
+    "layer": "generated Account JS",
+    "result": "rejected"
+  },
+  {
+    "id": "plain-1",
+    "reason": "replayed approval",
+    "layer": "generated Account JS",
+    "result": "rejected"
+  },
+  {
+    "id": "plain-1",
+    "reason": "old message with successor counter",
+    "layer": "generated Account JS",
+    "result": "rejected"
+  },
+  {
+    "id": "plain-1",
+    "reason": "another network",
+    "layer": "generated Account JS",
+    "result": "rejected"
+  },
+  {
+    "id": "plain-1",
+    "reason": "another account",
+    "layer": "generated Account JS",
+    "result": "rejected"
+  },
+  {
+    "id": "plain-1",
+    "reason": "wrong opening at activation",
+    "layer": "generated Account JS",
+    "result": "rejected"
+  }
+]

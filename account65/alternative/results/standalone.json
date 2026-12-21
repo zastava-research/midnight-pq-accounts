@@ -1,0 +1,77 @@
+[
+  [
+    "JS",
+    "no registration",
+    false
+  ],
+  [
+    "JS",
+    "wrong opening",
+    false
+  ],
+  [
+    "WASM",
+    "valid registration",
+    true
+  ],
+  [
+    "JS",
+    "repeat registration",
+    false
+  ],
+  [
+    "JS",
+    "wrong ID",
+    false
+  ],
+  [
+    "WASM",
+    "valid",
+    true
+  ],
+  [
+    "WASM",
+    "second valid signature",
+    true
+  ],
+  [
+    "WASM",
+    "wrong message",
+    false
+  ],
+  [
+    "WASM",
+    "changed signature response",
+    false
+  ],
+  [
+    "WASM",
+    "malformed hint count",
+    false
+  ],
+  [
+    "WASM",
+    "second registered key registration",
+    true
+  ],
+  [
+    "WASM",
+    "second opening on first registration",
+    false
+  ],
+  [
+    "WASM",
+    "second registered key",
+    true
+  ],
+  [
+    "WASM",
+    "wrong signing key",
+    false
+  ],
+  [
+    "WASM",
+    "substituted enrollment opening",
+    false
+  ]
+]

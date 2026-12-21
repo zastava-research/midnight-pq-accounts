@@ -1,0 +1,110 @@
+[
+  {
+    "id": "a-activate",
+    "operation": "activate_initial_device_with_mldsa65",
+    "sha256": "2c9899297fcb2bf16fb8c78749b0ab84ba4ba0337269ce4bf80d59ec0315543b",
+    "shell": "accepted"
+  },
+  {
+    "id": "a-1",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "0a114a569fc67e7f297c62427ef4d7f648a4bfd0dd3fc4780af16eb434a52c41",
+    "shell": "accepted"
+  },
+  {
+    "id": "a-2",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "b4b32ebc09e7ab5e8669767a8a7fd7c5dbdf623f82d4fd3ef783680cccf9090e",
+    "shell": "accepted"
+  },
+  {
+    "id": "a-3",
+    "operation": "append_inbox_with_mldsa65",
+    "sha256": "6b9218dbf7673a423cb158f7870275c49c09183a516d5e66c530eb4bc6801599",
+    "shell": "accepted"
+  },
+  {
+    "id": "b-activate",
+    "operation": "activate_initial_device_with_mldsa65",
+    "sha256": "e3106deb16c3ab723f4dfc033cd785f1e458ce5b2e5f3805c34984a1d3fd5140",
+    "shell": "accepted"
+  },
+  {
+    "id": "b-1",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "f117a0565cc166977a4158d4da7314cf48b16e529df058436e4155a6b6a74d79",
+    "shell": "accepted"
+  },
+  {
+    "id": "b-2",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "64b6a9a8b213abb82cec6a7601a73e089522436efba6d2899119283556e983bf",
+    "shell": "accepted"
+  },
+  {
+    "id": "b-3",
+    "operation": "append_inbox_with_mldsa65",
+    "sha256": "e45cdd22359b32cb53a28df73574f83b95f656624c70fc167e99d35f75b9aec4",
+    "shell": "accepted"
+  },
+  {
+    "id": "bad-signature",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "f7e15f332f6ef876405d854c38dd9936da417df69cdff03c4781250a994f8b64",
+    "shell": "accepted"
+  },
+  {
+    "id": "bad-opening",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "f09b4d71589d4350a16eae2f2617a5658c30dfa2272d8f25e6045e6f16b0187f",
+    "shell": "accepted"
+  },
+  {
+    "id": "other-opening",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "85da8d79196d9a6c2bbc6a49568c9f9a847ca5ceda9ee9a76327bafb588ae9ec",
+    "shell": "accepted"
+  },
+  {
+    "id": "bad-message",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "77ab0843167aa0aa5d26a9fa43048805b006ba2b15d7fb73d63670ac0b85b090",
+    "shell": "rejected"
+  },
+  {
+    "id": "bad-target",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "e2ec70dc4afba9eeb0dfa4ca3e8be546d7e01579bdd3864788ae2d904364d866",
+    "shell": "rejected"
+  },
+  {
+    "id": "unknown-device",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "661c468e217c3e2cb26b3db98a7bb81556bffec9ba16fc5ee2f2c1f1a4def9ce",
+    "shell": "rejected"
+  },
+  {
+    "id": "other-key",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "b425d9e00e4251c7e32705fb61654c6fa7a8205e75d7070586bf31c385648f59",
+    "shell": "rejected"
+  },
+  {
+    "id": "stale-signature",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "5c47d95b8c3e562de1b6fcc05ce47dde0ac40585ab3cb33ce8aee8429a734c90",
+    "shell": "rejected"
+  },
+  {
+    "id": "other-request",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "def9ac033b69b84ccee37acceb2b54361a8f1133476a7e238116122745649e63",
+    "shell": "accepted"
+  },
+  {
+    "id": "other-approval",
+    "operation": "rotate_enc_key_with_mldsa65",
+    "sha256": "2eae7627c950695b22be0bbd97621c966a2b155fecfa04d57572e07290c7febb",
+    "shell": "rejected"
+  }
+]

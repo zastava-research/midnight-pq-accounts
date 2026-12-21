@@ -1,0 +1,145 @@
+--- a/midnight-zkir-3.2.0/src/ir_vm.rs
++++ b/midnight-zkir-3.2.0/src/ir_vm.rs
+@@ -934,6 +934,9 @@
+         let comm_comm_value = witness.as_ref().map(|preproc| preproc.comm_comm);
+
+         let mut memory: HashMap<Identifier, CircuitValue> = HashMap::new();
++        // Single entry per synthesis. Never branch on witness values.
++        let mut first_key: Option<(Vec<usize>,Vec<Operand>)> = None;
++        let mut first_state = None;
+
+         for (id, value) in self.inputs.iter().zip(input_values) {
+             let assigned = assign_incircuit(std, layouter, &id.val_t, &[value])?[0].clone();
+@@ -1143,7 +1146,30 @@
+                     let inputs = resolved_inputs;
+                     let bytes = fab_decode_to_bytes(std, layouter, alignment, &inputs)?;
+                     let hash_output = match ins {
+-                        I::PersistentHash { .. } => std.sha2_256(layouter, &bytes)?.to_vec(),
++                        I::PersistentHash { inputs: ops, .. } => {
++                            let mut lens = Vec::new();
++                            let (mut width, mut n) = (0usize, 0usize);
++                            for atom in alignment.0.iter() {
++                                if let AlignmentSegment::Atom(AlignmentAtom::Bytes { length }) = atom {
++                                    let len = *length as usize;
++                                    if len == 0 || len > 64 - width { break; }
++                                    width += len;
++                                    n += len.div_ceil(FR_BYTES_STORED);
++                                    lens.push(len);
++                                    if width == 64 { break; }
++                                } else { break; }
++                            }
++                            if width == 64 && n <= ops.len() && bytes.len() >= 64 {
++                                let key = (lens, ops[..n].to_vec());
++                                if first_key.as_ref() != Some(&key) {
++                                    first_state = None;
++                                    first_key = Some(key);
++                                }
++                                std.sha2_256_shared(layouter, &bytes, &mut first_state)?.to_vec()
++                            } else {
++                                std.sha2_256(layouter, &bytes)?.to_vec()
++                            }
++                        },
+                         I::Keccak256 { .. } => std.keccak_256(layouter, &bytes)?.to_vec(),
+                         I::Sha512 { .. } => std.sha2_512(layouter, &bytes)?.to_vec(),
+                         _ => unreachable!(),
+--- a/midnight-circuits-7.3.0/src/hash/sha256/sha256_chip.rs
++++ b/midnight-circuits-7.3.0/src/hash/sha256/sha256_chip.rs
+@@ -128,6 +128,13 @@
+     q_add_mod_2_32: Selector,
+ }
+
++/// First unpadded message block, local to one synthesis.
++#[derive(Debug)]
++pub struct BlockMemo<F: CircuitField> {
++    bytes: Vec<AssignedByte<F>>,
++    state: CompressionState<F>,
++}
++
+ /// Chip for SHA256.
+ #[derive(Clone, Debug)]
+ pub struct Sha256Chip<F: CircuitField> {
+@@ -560,9 +567,29 @@
+         layouter: &mut impl Layouter<F>,
+         input_bytes: &[AssignedByte<F>],
+     ) -> Result<[AssignedPlain<F, 32>; 8], Error> {
++        self.block_digest(layouter, input_bytes, &mut None)
++    }
++
++    pub(super) fn block_digest(
++        &self,
++        layouter: &mut impl Layouter<F>,
++        input_bytes: &[AssignedByte<F>],
++        memo: &mut Option<BlockMemo<F>>,
++    ) -> Result<[AssignedPlain<F, 32>; 8], Error> {
++        use crate::instructions::AssertionInstructions;
+         let mut state = CompressionState::<F>::fixed(layouter, &self.native_gadget, IV)?;
+-
+-        for block_bytes in self.pad(layouter, input_bytes)?.chunks(64) {
++        // Pad the original message at its original length, even on a hit.
++        for (i, block_bytes) in self.pad(layouter, input_bytes)?.chunks(64).enumerate() {
++            if i == 0 && input_bytes.len() >= 64 {
++                if let Some(stored) = memo.as_ref() {
++                    // Defend the boundary explicitly, including all constant bytes.
++                    for (left, right) in block_bytes.iter().zip(&stored.bytes) {
++                        self.native_gadget.assert_equal(layouter, left, right)?;
++                    }
++                    state = stored.state.clone();
++                    continue;
++                }
++            }
+             let block = self.block_from_bytes(layouter, block_bytes.try_into().unwrap())?;
+             let message_blocks = self.message_schedule(layouter, &block)?;
+             let mut compression_state = state.clone();
+@@ -575,6 +602,9 @@
+                 )?;
+             }
+             state = state.add(self, layouter, &compression_state)?;
++            if i == 0 && input_bytes.len() >= 64 {
++                *memo = Some(BlockMemo { bytes: block_bytes.to_vec(), state: state.clone() });
++            }
+         }
+
+         Ok(state.plain())
+--- a/midnight-circuits-7.3.0/src/hash/sha256/mod.rs
++++ b/midnight-circuits-7.3.0/src/hash/sha256/mod.rs
+@@ -162,3 +162,20 @@
+         test_wrapper::<128>(1, false);
+     }
+ }
++
++pub use sha256_chip::BlockMemo;
++impl<F: CircuitField> Sha256Chip<F> {
++    /// Caller resets the cache when the static operands change.
++    pub fn hash_shared(
++        &self,
++        layouter: &mut impl Layouter<F>,
++        inputs: &[AssignedByte<F>],
++        memo: &mut Option<BlockMemo<F>>,
++    ) -> Result<[AssignedByte<F>; 32], Error> {
++        let mut out = Vec::with_capacity(32);
++        for word in self.block_digest(layouter, inputs, memo)? {
++            out.extend(self.native_gadget.assigned_to_be_bytes(layouter, &word.0, Some(4))?);
++        }
++        Ok(out.try_into().unwrap())
++    }
++}
+--- a/midnight-zk-stdlib-2.4.0/src/lib.rs
++++ b/midnight-zk-stdlib-2.4.0/src/lib.rs
+@@ -976,6 +976,17 @@
+     /// let _hash = chip.sha2_256(layouter, &input)?;
+     /// # });
+     /// ```
++    pub fn sha2_256_shared(
++        &self,
++        layouter: &mut impl Layouter<F>,
++        input: &[AssignedByte<F>],
++        memo: &mut Option<midnight_circuits::hash::sha256::BlockMemo<F>>,
++    ) -> Result<[AssignedByte<F>; 32], Error> {
++        *self.used_sha2_256.borrow_mut() = true;
++        self.sha2_256_chip.as_ref().unwrap().hash_shared(layouter, input, memo)
++    }
++
++    /// SHA2-256 hash.
+     pub fn sha2_256(
+         &self,
+         layouter: &mut impl Layouter<F>,

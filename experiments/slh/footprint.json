@@ -1,0 +1,17 @@
+{
+  "status": "stopped_before_dense_vk_assembly",
+  "k": 24,
+  "parameters_ms": 812103.856,
+  "partial_peak_KiB": 4739164,
+  "basis_bytes": 4831838208,
+  "fixed_bytes": 22951231488,
+  "permutation_bytes": 6039797760,
+  "additional_payload_bytes": 28991029248,
+  "additional_ceiling_bytes": 5557452800,
+  "simultaneous_payload_GiB": 31.5,
+  "vk_ms": null,
+  "pk_ms": null,
+  "prove_ms": null,
+  "verify_ms": null,
+  "proof_bytes": null
+}

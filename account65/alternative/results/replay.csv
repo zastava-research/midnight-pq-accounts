@@ -1,0 +1,6 @@
+model,method,trial_k,returned_k,assigned,lookup,unusable,instructions,model_ms
+activation,size,20,20,939858,852227,7,158,2951.502
+account,size,21,21,2086718,1769731,7,1826694,11833.492
+append,size,21,21,2090903,1769731,7,1826706,10884.349
+cert,size,20,20,927457,852227,7,94,3051.313
+standalone,size,21,21,2036977,1114371,7,1826484,11708.305

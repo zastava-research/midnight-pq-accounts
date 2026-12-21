@@ -1,0 +1,32 @@
+{
+  "k": 21,
+  "parameters_ms": 102201.146,
+  "vk_ms": 59634.102,
+  "vk_bytes": 2093,
+  "vk_sha256": "6667798d5816f3aba9fd6efa9716e180c2b6db1563e138ebe09f73ccb5dff6ab",
+  "parameters_sha256": "e379b6be10d75e04cfcf883db91b79d63744575b06af455b08b73b2ee082b8a7",
+  "peak_KiB": 9054748,
+  "wall_s": 923.9,
+  "requests": [
+    {
+      "name": "a-1",
+      "pk_ms": 13419.686,
+      "pk_bytes": 2944217569,
+      "check_ms": 1744.107,
+      "prove_ms": 368813.985,
+      "proof_bytes": 5392,
+      "instance_bytes": 9664,
+      "verify_ms": 9.5358
+    },
+    {
+      "name": "a-2",
+      "pk_ms": 13497.779,
+      "pk_bytes": 2944217569,
+      "check_ms": 1770.032,
+      "prove_ms": 361343.998,
+      "proof_bytes": 5392,
+      "instance_bytes": 9664,
+      "verify_ms": 5.1335
+    }
+  ]
+}

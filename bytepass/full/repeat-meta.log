@@ -1,0 +1,112 @@
+repeat-meta/r1-original.end
+2026-12-21T01:54:13Z
+cpu  7533703 220246056 22935253 3468268282 598017 0 10004530 0 0 0
+MemAvailable:   13187472 kB
+SwapFree:        7715336 kB
+load 3.77 3.39 2.48
+Cpus_allowed_list:	0-7
+repeat-meta/r1-original.start
+2026-12-21T01:43:36Z
+cpu  7533331 220051407 22922935 3467972099 597840 0 10000510 0 0 0
+MemAvailable:   13291428 kB
+SwapFree:        7758856 kB
+load 4.03 2.37 1.45
+Cpus_allowed_list:	0-7
+repeat-meta/r1-shared.end
+2026-12-21T01:59:24Z
+cpu  7533884 220339976 22940029 3468415161 598060 0 10006002 0 0 0
+MemAvailable:   13453012 kB
+SwapFree:        7718152 kB
+load 3.34 3.40 2.76
+Cpus_allowed_list:	0-7
+repeat-meta/r1-shared.start
+2026-12-21T01:54:13Z
+cpu  7533703 220246064 22935256 3468268321 598018 0 10004530 0 0 0
+MemAvailable:   13206548 kB
+SwapFree:        7715336 kB
+load 3.77 3.39 2.48
+Cpus_allowed_list:	0-7
+repeat-meta/r2-original.end
+2026-12-21T02:15:03Z
+cpu  7534242 220630390 22956239 3468849893 598176 0 10011512 0 0 0
+MemAvailable:   13509356 kB
+SwapFree:        7763720 kB
+load 3.45 3.37 3.18
+Cpus_allowed_list:	0-7
+repeat-meta/r2-original.start
+2026-12-21T02:04:36Z
+cpu  7534034 220437847 22944957 3468558660 598120 0 10007800 0 0 0
+MemAvailable:   13446108 kB
+SwapFree:        7757576 kB
+load 3.36 3.42 2.98
+Cpus_allowed_list:	0-7
+repeat-meta/r2-shared.end
+2026-12-21T02:04:36Z
+cpu  7534034 220437843 22944955 3468558632 598120 0 10007800 0 0 0
+MemAvailable:   13446056 kB
+SwapFree:        7757576 kB
+load 3.36 3.42 2.98
+Cpus_allowed_list:	0-7
+repeat-meta/r2-shared.start
+2026-12-21T01:59:24Z
+cpu  7533884 220339981 22940032 3468415190 598060 0 10006002 0 0 0
+MemAvailable:   13452772 kB
+SwapFree:        7718152 kB
+load 3.34 3.40 2.76
+Cpus_allowed_list:	0-7
+repeat-meta/r3-original.end
+2026-12-21T02:25:28Z
+cpu  7534557 220831236 22967862 3469131262 598276 0 10014799 0 0 0
+MemAvailable:   13483896 kB
+SwapFree:        7751432 kB
+load 3.77 3.51 3.36
+Cpus_allowed_list:	0-7
+repeat-meta/r3-original.start
+2026-12-21T02:15:03Z
+cpu  7534242 220630397 22956242 3468849918 598176 0 10011512 0 0 0
+MemAvailable:   13505340 kB
+SwapFree:        7763720 kB
+load 3.45 3.37 3.18
+Cpus_allowed_list:	0-7
+repeat-meta/r3-shared.end
+2026-12-21T02:30:34Z
+cpu  7534633 220924636 22972575 3469274730 598319 0 10016485 0 0 0
+MemAvailable:   12902160 kB
+SwapFree:        7753480 kB
+load 3.25 3.33 3.33
+Cpus_allowed_list:	0-7
+repeat-meta/r3-shared.start
+2026-12-21T02:25:29Z
+cpu  7534557 220831241 22967864 3469131290 598276 0 10014800 0 0 0
+MemAvailable:   13483336 kB
+SwapFree:        7751432 kB
+load 3.77 3.51 3.36
+Cpus_allowed_list:	0-7
+repeat-meta/r4-original.end
+2026-12-21T02:46:10Z
+cpu  7535032 221211733 22988113 3469710649 598390 0 10021357 0 0 0
+MemAvailable:   13511832 kB
+SwapFree:        7760904 kB
+load 3.11 3.23 3.31
+Cpus_allowed_list:	0-7
+repeat-meta/r4-original.start
+2026-12-21T02:35:40Z
+cpu  7534747 221018953 22977322 3469417152 598352 0 10018211 0 0 0
+MemAvailable:   13465132 kB
+SwapFree:        7756808 kB
+load 2.88 3.27 3.33
+Cpus_allowed_list:	0-7
+repeat-meta/r4-shared.end
+2026-12-21T02:35:40Z
+cpu  7534747 221018946 22977319 3469417126 598352 0 10018211 0 0 0
+MemAvailable:   13469392 kB
+SwapFree:        7756808 kB
+load 2.88 3.27 3.33
+Cpus_allowed_list:	0-7
+repeat-meta/r4-shared.start
+2026-12-21T02:30:34Z
+cpu  7534633 220924641 22972578 3469274760 598319 0 10016485 0 0 0
+MemAvailable:   12903096 kB
+SwapFree:        7753480 kB
+load 3.25 3.33 3.33
+Cpus_allowed_list:	0-7

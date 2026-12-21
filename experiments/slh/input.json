@@ -1,0 +1,29 @@
+{
+  "ir": "8be402ac6892d3304744137b8776eee53589459bc33828714ccc065be11754be",
+  "binary": "1eeda0d6a95c9ae5a733086c5959e383e5086d6e9aab3ecd7d43e39abce011d7",
+  "fixture": "b7671feab75ac9d2895e20c5cc0badb6fb391e1cdfb893bb4e986333d4c026b9",
+  "runtime": "9b426b6758bff15ee7717185734124fe6aa32aa53cddeffcbdd50fca00307d90",
+  "preimage": "01fce5c96218fb113559847ee0549f52cda9b0c24ddf2a96674e71e43c802f55",
+  "instance": "03607d666ceb7d34e6ff43336f79403e9a66d5c27d22c8f4e43e5b833175fb01",
+  "instance_bytes": 1312,
+  "evaluator": {
+    "contract": {
+      "valid": "accepted",
+      "different challenge": "rejected",
+      "different registered root": "rejected",
+      "changed randomiser": "rejected",
+      "changed FORS": "rejected",
+      "changed WOTS": "rejected",
+      "changed authentication path": "rejected"
+    },
+    "binary_ir": {
+      "valid": "accepted",
+      "changed WOTS": "rejected"
+    },
+    "shake_calls": {}
+  },
+  "checks": {
+    "original": "ok,678,12",
+    "shared": "ok,678,12"
+  }
+}

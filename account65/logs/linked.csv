@@ -1,0 +1,19 @@
+program,trace,preimage_sha256,result,reason
+activation.bzkir,a-activate,2c9899297fcb2bf16fb8c78749b0ab84ba4ba0337269ce4bf80d59ec0315543b,accepted,"ok,844,56"
+main.bzkir,a-1,0a114a569fc67e7f297c62427ef4d7f648a4bfd0dd3fc4780af16eb434a52c41,accepted,"ok,116,80"
+main.bzkir,a-2,b4b32ebc09e7ab5e8669767a8a7fd7c5dbdf623f82d4fd3ef783680cccf9090e,accepted,"ok,116,80"
+append.bzkir,a-3,6b9218dbf7673a423cb158f7870275c49c09183a516d5e66c530eb4bc6801599,accepted,"ok,121,83"
+activation.bzkir,b-activate,e3106deb16c3ab723f4dfc033cd785f1e458ce5b2e5f3805c34984a1d3fd5140,accepted,"ok,844,56"
+main.bzkir,b-1,f117a0565cc166977a4158d4da7314cf48b16e529df058436e4155a6b6a74d79,accepted,"ok,116,80"
+main.bzkir,b-2,64b6a9a8b213abb82cec6a7601a73e089522436efba6d2899119283556e983bf,accepted,"ok,116,80"
+append.bzkir,b-3,e45cdd22359b32cb53a28df73574f83b95f656624c70fc167e99d35f75b9aec4,accepted,"ok,121,83"
+main.bzkir,bad-message,77ab0843167aa0aa5d26a9fa43048805b006ba2b15d7fb73d63670ac0b85b090,rejected,Equality constraint failed: Native(7e) != Native(7f)
+main.bzkir,bad-opening,f09b4d71589d4350a16eae2f2617a5658c30dfa2272d8f25e6045e6f16b0187f,rejected,Equality constraint failed: Native(35b9e73ca251c938cc9abd8d7376857f1b148229e2f64fbdc9f092f09e821e65) != Native(de7a3b1fb5700cf2b44390a8e6872926e73e7cf132ada5b48
+main.bzkir,bad-signature,f7e15f332f6ef876405d854c38dd9936da417df69cdff03c4781250a994f8b64,rejected,Equality constraint failed: Native(44) != Native(45)
+main.bzkir,bad-target,e2ec70dc4afba9eeb0dfa4ca3e8be546d7e01579bdd3864788ae2d904364d866,rejected,Failed direct assertion
+main.bzkir,other-approval,2eae7627c950695b22be0bbd97621c966a2b155fecfa04d57572e07290c7febb,rejected,Failed direct assertion
+main.bzkir,other-key,b425d9e00e4251c7e32705fb61654c6fa7a8205e75d7070586bf31c385648f59,rejected,Failed direct assertion
+main.bzkir,other-opening,85da8d79196d9a6c2bbc6a49568c9f9a847ca5ceda9ee9a76327bafb588ae9ec,rejected,Equality constraint failed: Native(7b74bb6af508e469e77c198277064e4f73e4806442161ed29ad108371774f819) != Native(de7a3b1fb5700cf2b44390a8e6872926e73e7cf132ada5b48
+main.bzkir,other-request,def9ac033b69b84ccee37acceb2b54361a8f1133476a7e238116122745649e63,rejected,Equality constraint failed: Native(51) != Native(7e)
+main.bzkir,stale-signature,5c47d95b8c3e562de1b6fcc05ce47dde0ac40585ab3cb33ce8aee8429a734c90,rejected,Failed direct assertion
+main.bzkir,unknown-device,661c468e217c3e2cb26b3db98a7bb81556bffec9ba16fc5ee2f2c1f1a4def9ce,rejected,"Public transcript input mismatch for input 59; expected: Some(-), computed: Some(01)"

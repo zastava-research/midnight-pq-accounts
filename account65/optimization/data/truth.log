@@ -1,0 +1,6 @@
+ok,0,3
+size,10,10,1015,5,7,1322,14.189
+size,10,11,1077,5,7,1322,16.788
+size,11,11,1077,5,7,1322,14.060
+verify,bits,11.0156,3
+called `Result::unwrap()` on an `Err` value: Equality constraint failed: Native(01) != Native(-)

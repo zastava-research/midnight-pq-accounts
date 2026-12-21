@@ -1,0 +1,1 @@
+wall_s=923.90 user_s=2096.02 sys_s=102.97 maxrss_KiB=9054748 major_faults=0 exit=0

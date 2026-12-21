@@ -1,0 +1,16 @@
+[package]
+name = "bytepass-lab"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+midnight-serialize = "=1.2.1"
+midnight-transient-crypto = "=3.1.0"
+midnight-zkir = "=3.2.0"
+midnight-zk-stdlib = "=2.4.0"
+midnight-curves = "=0.3.1"
+midnight-proofs = "=0.8.3"
+rand = "0.8"
+serde_json = "1"
+ff = "0.13"

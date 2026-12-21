@@ -1,0 +1,94 @@
+// Experimental schema-8 ML-DSA extension. The compiler-generated ZKIR for
+// the two operations MUST be composed with the verifier before key generation.
+// The initial activation proves a durable and cached opening in one statement.
+export pure circuit derive_boot_commitment_with_mldsa65(
+  salt: Bytes<32>, id: Vector<2, Field>
+): Bytes<32> {
+  return persistentHash<[Bytes<32>, Bytes<32>, Vector<2, Field>]>(
+    [pad(32, "passport:boot:mldsa65:v1"), salt, id]);
+}
+
+export pure circuit derive_device_entry_with_mldsa65(
+  account: ContractAddress, credential: Vector<3, Field>,
+  epoch: Uint<32>, counter: Uint<64>
+): Bytes<32> {
+  return persistentHash<[Bytes<32>, ContractAddress, Vector<3, Field>, Uint<32>, Uint<64>]>(
+    [pad(32, "passport:device:mldsa65:v1"), account, credential, epoch, counter]);
+}
+
+export circuit activate_initial_device_with_mldsa65(
+  opening: Vector<842, Field>, salt: Bytes<32>
+): [] {
+  assert(bootstrap_mode == 0, "legacy bootstrap mode required");
+  assert(!booted, "already activated");
+  const durable = persistentHash<Vector<842, Field>>(opening) as Vector<32, Uint<8>>;
+  const lo = slice<31>(durable, 0) as Bytes<31> as Field;
+  const hi = durable[31] as Field;
+  assert(derive_boot_commitment_with_mldsa65(salt, [lo, hi]) == boot, "boot commitment mismatch");
+  const digest = transientHash<[Field, Vector<842, Field>]>(
+    [4737485904875233705903437093734628975215844743904977232 as Field, opening]);
+  do_activate_initial_device(derive_device_entry_with_mldsa65(
+    kernel.self(), [lo, hi, digest], device_epoch, 0 as Uint<64>));
+}
+
+witness chunk(): Vector<256, Field>;
+witness tail(): Vector<206, Field>;
+
+circuit require_authorised_with_mldsa65(
+  statement: Vector<5, Field>, use_counter: Uint<64>,
+  challenge: Bytes<32>, device_id: Uint<16>
+): [] {
+  const credential = [statement[0], statement[1], statement[2]];
+  roll_device(device_id,
+    derive_device_entry_with_mldsa65(kernel.self(), credential, device_epoch, use_counter),
+    derive_device_entry_with_mldsa65(kernel.self(), credential, device_epoch, (use_counter + 1) as Uint<64>));
+  const bound = bind_device_challenge(device_id, challenge) as Vector<32, Uint<8>>;
+  assert(statement[3] == slice<31>(bound, 0) as Bytes<31> as Field &&
+         statement[4] == bound[31] as Field, "incorrect ML-DSA message");
+  // The verifier inserted into ZKIR constrains these witness slots.
+  for (const i of 0..186) { chunk(); }
+  tail();
+  bump_round();
+}
+
+export pure circuit challenge_rotate_enc_key_with_mldsa65(
+  domain: ContractAddress, credential: Vector<3, Field>,
+  new_key: Bytes<32>, nonce_value: Uint<64>
+): Bytes<32> {
+  const dst = persistentHash<[Bytes<64>]>(
+    [pad(64, "midnight:account:auth:mldsa65:v1:rotate_enc_key")]);
+  return persistentHash<[Bytes<32>, ContractAddress, Vector<3, Field>, Bytes<32>, Uint<64>]>(
+    [dst, domain, credential, new_key, nonce_value]);
+}
+
+export circuit rotate_enc_key_with_mldsa65(
+  statement: Vector<5, Field>, sig: Vector<107, Field>,
+  new_key: Bytes<32>, use_counter: Uint<64>, device_id: Uint<16>
+): [] {
+  const challenge = challenge_rotate_enc_key_with_mldsa65(
+    approval_domain(0, 0, view_revision), [statement[0], statement[1], statement[2]],
+    new_key, device_nonce(device_id));
+  require_authorised_with_mldsa65(statement, use_counter, challenge, device_id);
+  do_rotate_enc_key(new_key);
+}
+
+export pure circuit challenge_append_inbox_with_mldsa65(
+  domain: ContractAddress, credential: Vector<3, Field>,
+  entry: Bytes<192>, nonce_value: Uint<64>
+): Bytes<32> {
+  const dst = persistentHash<[Bytes<64>]>(
+    [pad(64, "midnight:account:auth:mldsa65:v1:append_inbox")]);
+  return persistentHash<[Bytes<32>, ContractAddress, Vector<3, Field>, Bytes<192>, Uint<64>]>(
+    [dst, domain, credential, entry, nonce_value]);
+}
+
+export circuit append_inbox_with_mldsa65(
+  statement: Vector<5, Field>, sig: Vector<107, Field>,
+  entry: Bytes<192>, use_counter: Uint<64>, device_id: Uint<16>
+): [] {
+  const challenge = challenge_append_inbox_with_mldsa65(
+    approval_domain(0, 0, view_revision), [statement[0], statement[1], statement[2]],
+    entry, device_nonce(device_id));
+  require_authorised_with_mldsa65(statement, use_counter, challenge, device_id);
+  do_append_inbox(entry);
+}

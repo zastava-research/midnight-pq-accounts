@@ -1,0 +1,25 @@
+a-1 rotate_enc_key_with_mldsa65 valid, other key, five other requests and mutated signature rejected
+a-2 rotate_enc_key_with_mldsa65 valid, other key, five other requests and mutated signature rejected
+a-3 append_inbox_with_mldsa65 valid, other key, five other requests and mutated signature rejected
+b-1 rotate_enc_key_with_mldsa65 valid, other key, five other requests and mutated signature rejected
+b-2 rotate_enc_key_with_mldsa65 valid, other key, five other requests and mutated signature rejected
+b-3 append_inbox_with_mldsa65 valid, other key, five other requests and mutated signature rejected
+0.37.0 (60d8bf030 2026-12-01)
+0.37.0 (60d8bf030 2026-12-01)
+a-1 51227
+2 traces and 9 rejections
+{"profile": "base", "operation": "rotate_enc_key_with_mldsa65", "donor": "6f1b491a80d304c1e6f48a6707fba78af0249bfaf2527f149fa9a442bd93bbcd", "prefix": "50fbafc155c91f5e074e4c60f9b0da0fb6b95227bd69c33c0ae259509c6e2ca3", "advice": 51227, "shell": "db8ba09d26e1b065e2a48126075e1b3d1d4898a8d54eb7801fcffceb2aef851e", "remaining": 214, "linked": "d622f7719cf0a5ea491aadfc6fd76ce67997f29302bcd4d89b7d9ff882d69464"}
+a-1 47822
+a-2 47822
+a-3 47822
+b-1 47822
+b-2 47822
+b-3 47822
+8 traces and 42 rejections
+{"profile": "bytes", "operation": "rotate_enc_key_with_mldsa65", "donor": "8aae86fcf93629b820bfe7d374fbd2b3f42a260c759c6274ffc9dbbad6976be8", "prefix": "1acb9c8300519c5ffb6cefcd30c43411ce39ac4cd1e9cd2a6d60f74fd9404c03", "advice": 47822, "shell": "6d556f6c985507062f0f2a6e4cbd6994d5abe8d98cc94be0d686f127616019cb", "remaining": 214, "linked": "bfdd5898678c4a8fff97efc57c262a228a869cbb8f13712739c8c442cf9c366b"}
+{"profile": "bytes", "operation": "append_inbox_with_mldsa65", "donor": "8aae86fcf93629b820bfe7d374fbd2b3f42a260c759c6274ffc9dbbad6976be8", "prefix": "1acb9c8300519c5ffb6cefcd30c43411ce39ac4cd1e9cd2a6d60f74fd9404c03", "advice": 47822, "shell": "9edc185f50d759df9e9130df621b93e94f344ab63597ccc136aa891f6ef73fbe", "remaining": 226, "linked": "8b34690725cbbf18ff2be69ab01a311d35840c0a52539b07c789462f920c6100"}
+apple,certify,28384
+apple,verify,255980
+other-key,certify,28391
+other-key,verify,255943
+Matched compiled intents, preimages, state transitions and linked checks.

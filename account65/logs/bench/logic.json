@@ -1,0 +1,42 @@
+{
+  "assigned": 1985085,
+  "cases": {
+    "a-1": "accepted",
+    "a-2": "accepted",
+    "b-1": "accepted",
+    "b-2": "accepted",
+    "bad-message": "rejected",
+    "bad-opening": "rejected",
+    "bad-signature": "rejected",
+    "bad-target": "rejected",
+    "other-approval": "rejected",
+    "other-key": "rejected",
+    "other-opening": "rejected",
+    "other-request": "rejected",
+    "stale-signature": "rejected",
+    "unknown-device": "rejected"
+  },
+  "delta_vs_archived": {
+    "assigned": 0,
+    "headroom": 0,
+    "lookup": 0,
+    "returned_k": 0,
+    "unusable": 0
+  },
+  "engine": "logic",
+  "headroom": 112060,
+  "instance_sha256": "2565862789ba1b4d38a8a01f9f512d062320ad96cf2af42c700a1ee0c219fdb7",
+  "instances": {
+    "a-1": "2565862789ba1b4d38a8a01f9f512d062320ad96cf2af42c700a1ee0c219fdb7",
+    "a-2": "5718fc6f1dc5fb11409eddc34ed6f679c41f68aa70ab513f83f902fb4c53802c",
+    "b-1": "7b47d5a3ddcb31f4d4c069108269fa4dcb46146476de5a82f00382c4f1b5fa52",
+    "b-2": "50ddf3806598433916115b90654c7b24daf4069a7b7d689f611239581fff5b5d"
+  },
+  "ir_sha256": "39e47766a14e0c0e6c47ab48febbe8d124265352ab2ae5f2779e0db3cb5bd0f0",
+  "lookup": 1769731,
+  "operation": "rotate",
+  "preimage_sha256": "0a114a569fc67e7f297c62427ef4d7f648a4bfd0dd3fc4780af16eb434a52c41",
+  "returned_k": 21,
+  "unexpected": [],
+  "unusable": 7
+}

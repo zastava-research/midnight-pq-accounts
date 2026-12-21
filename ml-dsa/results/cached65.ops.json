@@ -1,0 +1,71 @@
+{
+  "verify.before-minocrab.zkir": {
+    "sha256": "04c6ab35c91e7b9e081d77cc78dc3e3d2265219af616971091ccb7ffa3331599",
+    "instructions": 1833339,
+    "ops": {
+      "add": 93064,
+      "and": 168960,
+      "assert": 2,
+      "cond_select": 8847,
+      "constrain_bits": 36152,
+      "constrain_eq": 24212,
+      "constrain_to_boolean": 2880,
+      "encode": 80584,
+      "impact": 9,
+      "less_than": 2394,
+      "mul": 75067,
+      "neg": 110498,
+      "not": 1291,
+      "nth": 33280,
+      "or": 215040,
+      "private_input": 51227,
+      "public_input": 4,
+      "test_eq": 5491,
+      "transient_hash": 1,
+      "xor": 924336
+    }
+  },
+  "verify.zkir": {
+    "sha256": "6f1b491a80d304c1e6f48a6707fba78af0249bfaf2527f149fa9a442bd93bbcd",
+    "instructions": 1833022,
+    "ops": {
+      "add": 93043,
+      "and": 168960,
+      "assert": 2,
+      "cond_select": 8847,
+      "constrain_bits": 36152,
+      "constrain_eq": 24212,
+      "constrain_to_boolean": 2880,
+      "encode": 80584,
+      "impact": 9,
+      "less_than": 2394,
+      "mul": 75041,
+      "neg": 110498,
+      "not": 1021,
+      "nth": 33280,
+      "or": 215040,
+      "private_input": 51227,
+      "public_input": 4,
+      "test_eq": 5491,
+      "transient_hash": 1,
+      "xor": 924336
+    }
+  },
+  "certify.zkir": {
+    "sha256": "73924d9d70aa0d07e5bbbe44bc73f1e2ad30542fe6ca3882e48eff17ed06a9d7",
+    "instructions": 87,
+    "ops": {
+      "assert": 1,
+      "bytes_into_natives": 1,
+      "cond_select": 1,
+      "copy": 2,
+      "div_mod_power_of_two": 30,
+      "impact": 12,
+      "persistent_hash": 1,
+      "public_input": 6,
+      "reconstitute_field": 30,
+      "test_eq": 2,
+      "transient_hash": 1
+    }
+  }
+}
