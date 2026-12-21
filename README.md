@@ -1,22 +1,18 @@
 # Post-quantum account authorization on Midnight
 
-**Can a wallet prove that a registered device approved a particular account update?** I built a reference implementation for two Passport operations and a way to measure changes against the same signed requests.
+**Can one proof show that a registered device approved this exact account update?**
 
-Working on shielded payments at Bermuda made me interested in what users have to disclose when proving is too expensive to keep on their device. [Passport #243](https://github.com/midnightntwrk/passport/issues/243) gave me a concrete question on Midnight. Passport’s [certified ML-DSA-65 verifier](https://github.com/midnightntwrk/passport/tree/4ff58c89b4fd4ce857988f12cf83423e02f5b30a/experiments/ml-dsa/minocrab) already used 97.9% of a k=21 domain. Would a whole account operation fit?
+This prototype adds ML-DSA-65 authorization to [Passport `4ff58c89`, account Schema 8](https://github.com/midnightntwrk/passport/blob/4ff58c89b4fd4ce857988f12cf83423e02f5b30a/contract/contracts/account.compact#L383). Two successive encryption-key changes on the same account each fit in one k=21 proof. **Both verified under [the same test verification key](account65/common/README.md).** Each proof was **5,392 B** and took about **six minutes** to generate (368.81 s and 361.34 s). The prover rebuilt its one-shot proving key for each call.
 
-**Two successive encryption-key changes fit at k=21 and verified under [one test key](account65/common/README.md).** Each 5,392-byte proof checks the signature, registered device, request derived from the account state and new key, nonce update and state change. The proofs took 368.81 and 361.34 seconds to generate. The prover rebuilt its one-shot proving key for each. A separate proof appends a 192-byte inbox entry to the same account.
-
-| Question | Result | What was measured |
-|---|---|---|
-| Can ML-DSA-65 authorize a full account change? | **k=22 → k=21** for rotation and append | [Complete software-signed calls](account65/ARTICLE.md) |
-| Does reusing SHA-256 work save time? | **51.87% less proving time** for WOTS+ w=8 | [Four paired Linux runs](bytepass/full/pairs.csv), median 467.49 → 224.99 s |
-| Does the same backend change help a standardized stateless signature? | **42.69% fewer rows** for SLH-DSA-SHA2-192s | [Full seven-layer layout](WOTS.md#slh-dsa-sha2-192s), 23,449,894 → 13,438,350, k=25 → 24. [Stopped at key generation](docs/SLH.md). No proof. |
+These are detached proofs of software-signed operations. **Acceptance of a proof-bearing transaction on the ledger remains untested.** The measurements apply to Schema 8. I have not tested this extension on Passport’s current `main`.
 
 [Technical article](account65/ARTICLE.md) · [Compact operations](account65/account/arm.compact) · [ZKIR linker](account65/compose.py) · [Check a change](account65/BENCHMARK.md) · [Common-key timings](account65/common/results.json) · [Other measurements](account65/logs/proofs.csv)
 
-## What Passport had measured
+## From a signature to an account update
 
-[PR #237](https://github.com/midnightntwrk/passport/pull/237) measured standalone verification after key certification. [PR #351](https://github.com/midnightntwrk/passport/pull/351) compared signature families. I used [Passport 4ff58c89](https://github.com/midnightntwrk/passport/tree/4ff58c89b4fd4ce857988f12cf83423e02f5b30a), the main branch on 21 December 2026. Issue #243 also asks for a transaction on a funded account and recovery after device loss. This study covers the signed operation and proof costs.
+Passport [measured standalone ML-DSA-65 verification](https://github.com/midnightntwrk/passport/pull/237). Its [tuned verifier with a certified key](https://github.com/midnightntwrk/passport/tree/4ff58c89b4fd4ce857988f12cf83423e02f5b30a/experiments/ml-dsa/minocrab) already used 97.9% of a k=21 domain. [Issue #243](https://github.com/midnightntwrk/passport/issues/243) asks what it takes to prove an actual account operation.
+
+The prototype connects that verifier to two Compact operations. For rotation, the circuit derives the signed request from the account context, registered credential, new encryption key and device nonce. It verifies the signature, advances the nonce and updates the encryption key. The signing key stays fixed. A separate proof covers appending a 192-byte inbox entry to the same account.
 
 ## What made it fit?
 
@@ -56,8 +52,15 @@ make prove
 
 This independent prototype extends a pinned Passport account. I signed the new requests with software keys and verified the detached proofs on Linux and macOS with Midnight’s unmodified verification code. All keys and parameters are local test artifacts. The [ledger simulation](account65/ledger/README.md) tested transitions with proofs removed. New Secure Enclave signatures, funded ledger acceptance and recovery after device loss remain open. The signature is post-quantum. The KZG proof system is classical.
 
+**Porting to newer schemas.** [Schema 9](https://github.com/midnightntwrk/passport/pull/359) changes the recovery key in the constructor and ledger from a point to a hash. [PR #361](https://github.com/midnightntwrk/passport/pull/361) proposes advancing `view_revision` independently of `round`. This revision enters the signed request, so a port needs new fixtures, a rebuilt circuit and fresh measurements.
+
 ## SHA-256 in other signature circuits
 
-The [WOTS+ and SLH-DSA study](WOTS.md) isolates the effect of [reusing the first constrained SHA-256 block](bytepass/backend/shared-sha256.patch) across hash calls. This optimization was disabled for all account proofs.
+Building on [Passport’s comparison of signature families](https://github.com/midnightntwrk/passport/pull/351), the [WOTS+ and SLH-DSA study](WOTS.md) isolates the effect of [reusing the first constrained SHA-256 block](bytepass/backend/shared-sha256.patch) across hash calls. This optimization was disabled for all account proofs.
+
+| Question | Result | What was measured |
+|---|---|---|
+| Does reusing SHA-256 work save time? | **51.87% less proving time** for WOTS+ w=8 | [Four paired Linux runs](bytepass/full/pairs.csv), median 467.49 → 224.99 s |
+| Does the same backend change help a standardized stateless signature? | **42.69% fewer rows** for SLH-DSA-SHA2-192s | [Full seven-layer layout](WOTS.md#slh-dsa-sha2-192s), 23,449,894 → 13,438,350, k=25 → 24. [Stopped at key generation](docs/SLH.md). No proof. |
 
 [Sources, credits and licenses](PROVENANCE.md)
